@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anatomie Respiratoire Vétérinaire</title>
+<style>
+/* ===== FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161d;
+  --bg3: #1a1e28;
+  --surface: #1e2330;
+  --surface2: #252a38;
+  --border: #2d3346;
+  --text: #e8eaf0;
+  --text2: #9ba3b8;
+  --text3: #636a82;
+  --accent: #7c6af5;
+  --accent2: #5e4fd8;
+  --accent-glow: rgba(124,106,245,0.2);
+  --purple: #9b7af5;
+  --pink: #f07ab0;
+  --teal: #5ae8c8;
+  --orange: #f0a05a;
+  --yellow: #f5d76a;
+  --red: #f07070;
+  --green: #6af07a;
+  --card-r: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+[data-theme="light"] {
+  --bg: #f4f5f9;
+  --bg2: #eceef5;
+  --bg3: #e4e7f0;
+  --surface: #ffffff;
+  --surface2: #f0f2f8;
+  --border: #d4d8e8;
+  --text: #1a1e2e;
+  --text2: #4a5270;
+  --text3: #8890aa;
+  --accent-glow: rgba(124,106,245,0.1);
+  --shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ===== LAYOUT ===== */
+.app { display: flex; min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 260px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-logo {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo h1 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+.sidebar-logo span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.sidebar-nav { padding: 12px 0; flex: 1; }
+.nav-section-title {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 12px 20px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-left: 2px solid transparent;
+}
+.nav-item:hover { color: var(--text); background: var(--surface); }
+.nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-glow); }
+.nav-item .nav-icon { font-size: 1rem; min-width: 20px; }
+.sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--border); }
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+  width: 100%;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  margin-left: 260px;
+  flex: 1;
+  min-height: 100vh;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.search-wrap {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+.search-wrap input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 16px 9px 40px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+.search-wrap input::placeholder { color: var(--text3); }
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 0.9rem;
+}
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+.badge {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+}
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* ===== PAGES ===== */
+.page { display: none; padding: 40px 32px; max-width: 1200px; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== HOME PAGE ===== */
+.hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg3) 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--accent-glow);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.hero h2 {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.hero p { color: var(--text2); max-width: 560px; font-size: 1rem; }
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-r);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.stat-num { font-family: var(--font-display); font-size: 2rem; color: var(--accent); }
+.stat-label { font-size: 0.8rem; color: var(--text3); margin-top: 4px; }
+.chapter-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.chapter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-r);
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.chapter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+}
+.chapter-card.ch1::before { background: var(--purple); }
+.chapter-card.ch2::before { background: var(--pink); }
+.chapter-card.ch3::before { background: var(--teal); }
+.chapter-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow); }
+.chapter-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 8px; }
+.chapter-card p { font-size: 0.85rem; color: var(--text2); }
+.chapter-card .ch-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text3); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ===== COURSE CONTENT ===== */
+.course-header { margin-bottom: 32px; }
+.course-header h2 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 8px; }
+.course-header p { color: var(--text2); }
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-r);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.toc h4 { font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); margin-bottom: 12px; }
+.toc-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-link {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.8rem;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.toc-link:hover { color: var(--accent); border-color: var(--accent); }
+.section-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-r);
+  padding: 28px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+.section-block:hover { border-color: var(--border); }
+.section-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-block h3 .sec-icon { font-size: 1.1rem; }
+.section-block p { color: var(--text2); font-size: 0.925rem; margin-bottom: 12px; }
+.section-block ul { color: var(--text2); font-size: 0.9rem; padding-left: 20px; }
+.section-block ul li { margin-bottom: 6px; }
+.section-block strong { color: var(--text); }
+.highlight-box {
+  background: var(--bg3);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 0.88rem;
+  color: var(--text2);
+}
+.highlight-box.warning { border-left-color: var(--orange); }
+.highlight-box.success { border-left-color: var(--green); }
+.highlight-box.info { border-left-color: var(--teal); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+}
+.tag.purple { background: rgba(124,106,245,0.1); border-color: var(--accent); color: var(--accent); }
+.tag.pink { background: rgba(240,122,176,0.1); border-color: var(--pink); color: var(--pink); }
+.tag.teal { background: rgba(90,232,200,0.1); border-color: var(--teal); color: var(--teal); }
+.tag.orange { background: rgba(240,160,90,0.1); border-color: var(--orange); color: var(--orange); }
+
+/* ===== COMPARISON TABLE ===== */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 16px 0;
+}
+.compare-table th {
+  background: var(--bg3);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border);
+}
+.compare-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: var(--bg3); }
+
+/* ===== FLASHCARDS PAGE ===== */
+.fc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  align-items: center;
+}
+.btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { border-color: var(--red); color: var(--red); }
+.btn.success { border-color: var(--green); color: var(--green); }
+.filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-chip {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-chip:hover, .filter-chip.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
+.fc-stats-bar {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.fc-stat { font-size: 0.85rem; color: var(--text2); }
+.fc-stat strong { color: var(--text); }
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ===== FLASHCARD COMPONENT ===== */
+.fc-arena {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.fc-card-wrap {
+  perspective: 1400px;
+  height: 340px;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+.fc-card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+  position: relative;
+}
+.fc-card-wrap.flipped .fc-card-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+}
+.fc-front {
+  background: var(--surface);
+}
+.fc-back {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  transform: rotateY(180deg);
+  border-color: var(--accent);
+}
+.fc-cat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.fc-cat.cat-ch1 { background: rgba(155,122,245,0.15); color: var(--purple); }
+.fc-cat.cat-ch2 { background: rgba(240,122,176,0.15); color: var(--pink); }
+.fc-cat.cat-ch3 { background: rgba(90,232,200,0.15); color: var(--teal); }
+.fc-question {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+}
+.fc-hint {
+  font-size: 0.75rem;
+  color: var(--text3);
+  margin-top: 12px;
+}
+.fc-answer {
+  font-size: 0.97rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+.fc-answer strong { color: var(--accent); }
+.fc-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.fc-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.fc-nav-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+.fc-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+.fc-counter { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text2); }
+.fc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.fc-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-r);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.fc-mini:hover { border-color: var(--accent); transform: translateY(-2px); }
+.fc-mini.starred::after {
+  content: '★';
+  position: absolute;
+  top: 10px; right: 12px;
+  color: var(--yellow);
+  font-size: 0.9rem;
+}
+.fc-mini.hard::after {
+  content: '🔴';
+  position: absolute;
+  top: 10px; right: 12px;
+  font-size: 0.8rem;
+}
+.fc-mini.starred.hard::after { content: '★🔴'; right: 8px; }
+.fc-mini-cat {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+.fc-mini-q { font-size: 0.85rem; color: var(--text); font-weight: 500; line-height: 1.4; }
+.fc-mini-type { font-size: 0.7rem; color: var(--text3); margin-top: 6px; font-family: var(--font-mono); }
+
+/* ===== QUIZ PAGE ===== */
+.quiz-start-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px;
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.quiz-start-card h2 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 16px; }
+.quiz-start-card p { color: var(--text2); margin-bottom: 28px; }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.quiz-opt-select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.start-btn {
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.start-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+.quiz-arena { max-width: 640px; margin: 0 auto; }
+.quiz-q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 20px;
+}
+.quiz-q-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text3); margin-bottom: 8px; }
+.quiz-q-text { font-size: 1.05rem; font-weight: 500; color: var(--text); line-height: 1.5; }
+.quiz-choices { display: flex; flex-direction: column; gap: 10px; }
+.quiz-choice {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text2);
+  font-size: 0.9rem;
+  text-align: left;
+}
+.quiz-choice:hover:not(.answered) { border-color: var(--accent); color: var(--text); background: var(--surface2); }
+.quiz-choice.correct { border-color: var(--green); background: rgba(106,240,122,0.08); color: var(--green); }
+.quiz-choice.wrong { border-color: var(--red); background: rgba(240,112,112,0.08); color: var(--red); }
+.quiz-choice.show-correct { border-color: var(--green); background: rgba(106,240,122,0.05); }
+.quiz-explanation {
+  background: var(--bg3);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  color: var(--text2);
+  display: none;
+}
+.quiz-explanation.show { display: block; }
+.quiz-next-btn {
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 16px;
+  display: none;
+  transition: all 0.2s;
+}
+.quiz-next-btn.show { display: block; }
+.quiz-result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px;
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.quiz-score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 0 auto 24px;
+  background: var(--accent-glow);
+}
+.quiz-score-num { font-family: var(--font-display); font-size: 2rem; color: var(--accent); }
+.quiz-score-pct { font-size: 0.8rem; color: var(--text3); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .menu-btn { display: flex; }
+  .page { padding: 24px 16px; }
+  .hero { padding: 28px 24px; }
+  .hero h2 { font-size: 1.8rem; }
+  .topbar { padding: 10px 16px; }
+  .fc-card-wrap { height: 280px; }
+}
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .fc-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+.overlay.show { display: block; }
+
+/* ===== MODAL ===== */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 520px;
+  width: 90%;
+  position: relative;
+}
+.modal h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 12px; }
+.modal p { color: var(--text2); font-size: 0.9rem; line-height: 1.6; }
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-close:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="app">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <h1>Anatomie Respiratoire Vétérinaire</h1>
+      <span>UniLaSalle Rouen</span>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-title">Navigation</div>
+      <div class="nav-item active" onclick="showPage('home')"><span class="nav-icon">🏠</span> Accueil</div>
+      <div class="nav-section-title">Cours</div>
+      <div class="nav-item" onclick="showPage('ch1')"><span class="nav-icon">👃</span> Chap. I – Voies nasales</div>
+      <div class="nav-item" onclick="showPage('ch2')"><span class="nav-icon">🗣️</span> Chap. II – Le Larynx</div>
+      <div class="nav-item" onclick="showPage('ch3')"><span class="nav-icon">🫁</span> Chap. III – Trachée & Poumons</div>
+      <div class="nav-section-title">Révision</div>
+      <div class="nav-item" onclick="showPage('flashcards')"><span class="nav-icon">🃏</span> Flashcards</div>
+      <div class="nav-item" onclick="showPage('quiz')"><span class="nav-icon">📝</span> Quiz</div>
+      <div class="nav-item" onclick="showPage('tableaux')"><span class="nav-icon">📊</span> Tableaux comparatifs</div>
+    </div>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" onclick="toggleTheme()">🌙 Basculer le thème</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="openSidebar()">☰</button>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Rechercher dans le cours..." onkeyup="handleSearch()">
+      </div>
+      <div class="topbar-actions">
+        <div class="badge" id="progressBadge">0% maîtrisé</div>
+      </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-tag">COURS COMPLET · VÉTÉRINAIRE</div>
+        <h2>Système Respiratoire<br>des Animaux Domestiques</h2>
+        <p>Anatomie comparée des voies respiratoires : des voies nasales aux alvéoles pulmonaires, chez le chien, cheval, ruminants, porc et lagomorphes.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Chapitres</div></div>
+        <div class="stat-card"><div class="stat-num" id="statCards">180</div><div class="stat-label">Flashcards</div></div>
+        <div class="stat-card"><div class="stat-num" id="statQuiz">40</div><div class="stat-label">Questions Quiz</div></div>
+        <div class="stat-card"><div class="stat-num" id="statMastered">0</div><div class="stat-label">Cartes maîtrisées</div></div>
+      </div>
+      <div class="chapter-cards">
+        <div class="chapter-card ch1" onclick="showPage('ch1')">
+          <div class="ch-num">Chapitre I</div>
+          <h3>Les Voies Nasales</h3>
+          <p>Anatomie des cavités nasales, cornets, muqueuse olfactive, sinus paranasaux et adaptations inter-espèces.</p>
+        </div>
+        <div class="chapter-card ch2" onclick="showPage('ch2')">
+          <div class="ch-num">Chapitre II</div>
+          <h3>Le Larynx</h3>
+          <p>Pharynx, cartilages laryngés, cavité laryngée, articulations, muscles intrinsèques & extrinsèques, phonation.</p>
+        </div>
+        <div class="chapter-card ch3" onclick="showPage('ch3')">
+          <div class="ch-num">Chapitre III</div>
+          <h3>Trachée & Poumons</h3>
+          <p>Structure trachéale, lobes pulmonaires, arbre bronchique, plèvre, diaphragme et vascularisation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <div class="page" id="page-ch1">
+      <div class="course-header">
+        <div class="hero-tag">CHAPITRE I</div>
+        <h2>Les Voies Nasales</h2>
+        <p>Anatomie comparée des voies nasales supérieures chez les animaux domestiques</p>
+      </div>
+      <div class="toc">
+        <h4>Sommaire</h4>
+        <div class="toc-links">
+          <span class="toc-link" onclick="scrollTo('.sec-nasale-intro')">Introduction</span>
+          <span class="toc-link" onclick="scrollTo('.sec-narine')">Narines</span>
+          <span class="toc-link" onclick="scrollTo('.sec-cornets')">Cornets nasaux</span>
+          <span class="toc-link" onclick="scrollTo('.sec-muqueuse')">Muqueuses</span>
+          <span class="toc-link" onclick="scrollTo('.sec-sinus')">Sinus paranasaux</span>
+          <span class="toc-link" onclick="scrollTo('.sec-pharynx')">Pharynx</span>
+        </div>
+      </div>
+
+      <div class="section-block sec-nasale-intro">
+        <h3><span class="sec-icon">🔬</span> Rôles des voies nasales</h3>
+        <p>Les voies nasales assurent plusieurs fonctions essentielles avant que l'air n'atteigne les voies respiratoires inférieures :</p>
+        <ul>
+          <li><strong>Filtration</strong> – retient les particules et agents pathogènes grâce aux poils et au mucus</li>
+          <li><strong>Réchauffement</strong> – augmente la température de l'air inspiré grâce à la vascularisation des cornets</li>
+          <li><strong>Humidification</strong> – l'air est saturé en vapeur d'eau par le mucus</li>
+          <li><strong>Olfaction</strong> – perception des odeurs via la muqueuse olfactive</li>
+          <li><strong>Résonance vocale</strong> – les sinus participent à la résonance de la voix</li>
+        </ul>
+        <div class="highlight-box">Les animaux respirant exclusivement par le nez (comme le cheval au repos) sont dits <strong>respirateurs nasaux stricts</strong>. Le chien peut respirer par la bouche, notamment pour thermoréguler (halètement).</div>
+      </div>
+
+      <div class="section-block sec-narine">
+        <h3><span class="sec-icon">👃</span> Les Narines – Morphologie comparée</h3>
+        <p>La forme des narines varie considérablement entre espèces et conditionne la dynamique du flux d'air :</p>
+        <table class="compare-table">
+          <thead><tr><th>Espèce</th><th>Forme des narines</th><th>Particularités</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cheval</strong></td><td>Grandes, en forme de "C" (fente falciforme)</td><td>Très dilatables lors de l'effort, aile du nez mobile</td></tr>
+            <tr><td><strong>Bovin</strong></td><td>Larges, naseau humide et pigmenté (mufle)</td><td>Mufle caractéristique, toujours humide</td></tr>
+            <tr><td><strong>Chien</strong></td><td>Rondes, mobiles, fente médiane</td><td>Nez humide (rhinarium), olfaction très développée</td></tr>
+            <tr><td><strong>Chat</strong></td><td>Petites, rondes</td><td>Plan nasal (rhinarium) bien délimité</td></tr>
+            <tr><td><strong>Porc</strong></td><td>Groin cartilagineux</td><td>Organe de fouissement, rhinarium très rigide</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box warning">Chez le cheval, le diverticule nasal (fausse narine) est une poche cutanée aveugle latérale à la narine réelle – ne pas la confondre avec la narine elle-même lors d'un examen clinique.</div>
+      </div>
+
+      <div class="section-block sec-cornets">
+        <h3><span class="sec-icon">🌀</span> Les Cornets Nasaux</h3>
+        <p>Les cornets (ou turbinats) sont des structures osseuses enroulées sur elles-mêmes, recouvertes d'une muqueuse très vascularisée. Ils augmentent considérablement la surface de contact de l'air avec la muqueuse.</p>
+        <ul>
+          <li><strong>Cornet dorsal</strong> – lame osseuse enroulée simple</li>
+          <li><strong>Cornet ventral</strong> – plus large, structure plus complexe, très vascularisé, rôle clé dans le conditionnement de l'air</li>
+          <li><strong>Cornet ethmoïdal (ou ethmoïde)</strong> – localisé en région caudale, porteur de la muqueuse olfactive</li>
+        </ul>
+        <div class="highlight-box info">Chez le cheval, les cornets sont très développés, formant des volutes complexes qui maximisent la surface de contact. Chez le chien, les cornets sont également très élaborés et constituent une grande partie du volume de la cavité nasale.</div>
+        <p><strong>Méats nasaux</strong> : espaces entre les cornets, par lesquels passe l'air :</p>
+        <ul>
+          <li>Méat dorsal – entre le plafond de la cavité et le cornet dorsal</li>
+          <li>Méat moyen – entre les cornets dorsal et ventral</li>
+          <li>Méat ventral – entre le cornet ventral et le plancher (conduit commun de respiration)</li>
+          <li>Méat commun – en médial, à côté du septum</li>
+        </ul>
+      </div>
+
+      <div class="section-block sec-muqueuse">
+        <h3><span class="sec-icon">🧬</span> Les Muqueuses</h3>
+        <p>Deux types de muqueuses tapissent les cavités nasales :</p>
+        <div class="highlight-box">
+          <strong>Muqueuse respiratoire :</strong> épithélium pseudostratifié cilié avec cellules caliciformes productrices de mucus. Présente dans la majeure partie de la cavité nasale. Assure filtration, réchauffement et humidification de l'air.
+        </div>
+        <div class="highlight-box info">
+          <strong>Muqueuse olfactive :</strong> localisée dans la région caudale (niveau des cornets ethmoïdaux et du toit de la cavité nasale). Contient les cellules réceptrices olfactives (neurones bipolaires) qui transmettent l'information via le nerf olfactif (nerf crânien I) au bulbe olfactif.
+        </div>
+        <p>L'<strong>organe voméronasal (de Jacobson)</strong> est un organe chimiosensoriel accessoire présent chez de nombreux mammifères (chien, chat, cheval, bovin). Il détecte les phéromones et est impliqué dans les comportements reproducteurs et sociaux. La réponse du <em>Flehmen</em> chez le cheval permet de diriger les odeurs vers cet organe.</p>
+      </div>
+
+      <div class="section-block sec-sinus">
+        <h3><span class="sec-icon">🫧</span> Les Sinus Paranasaux</h3>
+        <p>Ce sont des cavités pneumatiques creusées dans les os du crâne, tapissées d'une muqueuse respiratoire mince et communiquant avec les cavités nasales.</p>
+        <table class="compare-table">
+          <thead><tr><th>Sinus</th><th>Présent chez</th><th>Importance clinique</th></tr></thead>
+          <tbody>
+            <tr><td>Frontal</td><td>Cheval, bovin, chien, chat</td><td>Sinusite frontale fréquente chez le cheval et le bovin</td></tr>
+            <tr><td>Maxillaire</td><td>Toutes espèces</td><td>Relation avec les racines des dents (sinusite dentaire)</td></tr>
+            <tr><td>Sphénoïdal</td><td>Cheval, chien</td><td>Difficile d'accès chirurgicalement</td></tr>
+            <tr><td>Ethmoïdal</td><td>Cheval, bovin, chien</td><td>Lié à la muqueuse olfactive</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box warning">Chez le cheval, les poches gutturales (diverticules de la trompe auditive d'Eustache) sont une particularité anatomique unique. Elles peuvent être le siège de mycoses graves (mycose des poches gutturales) pouvant provoquer des épistaxis mortelles.</div>
+      </div>
+
+      <div class="section-block sec-pharynx">
+        <h3><span class="sec-icon">🔀</span> Le Pharynx – Carrefour aéro-digestif</h3>
+        <p>Le pharynx est un conduit souple situé derrière les cavités nasales et la cavité buccale. Il est <strong>commun aux voies respiratoires et digestives</strong>, passif pour l'air mais actif lors de la déglutition.</p>
+        <p>Il comprend trois régions :</p>
+        <ul>
+          <li><strong>Nasopharynx</strong> – situé en arrière des cavités nasales, uniquement respiratoire. Communique avec les trompes auditives (équilibre de pression) et peut contenir des amygdales (rôle immunitaire).</li>
+          <li><strong>Oropharynx</strong> – entre le voile du palais et l'épiglotte, fonction mixte (air + aliments).</li>
+          <li><strong>Laryngopharynx</strong> – situé derrière le larynx, guide le bol alimentaire vers l'œsophage. Sa mauvaise coordination peut provoquer une dysphagie ou une fausse déglutition.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Pharynx ≠ Larynx :</strong> Le pharynx est un conduit souple commun pour la respiration et la déglutition. Le larynx est en position caudale, formé de cartilages et muscles rigides, spécialisé dans la respiration et la vocalisation, se prolongeant par la trachée.
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 2 -->
+    <div class="page" id="page-ch2">
+      <div class="course-header">
+        <div class="hero-tag">CHAPITRE II</div>
+        <h2>Le Larynx</h2>
+        <p>Anatomie détaillée du larynx : cartilages, cavité, articulations, muscles et innervation</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">📍</span> Généralités</h3>
+        <p>Le larynx est un organe composé de cartilages et de muscles, situé entre le pharynx et la trachée. Il assure trois fonctions principales :</p>
+        <ul>
+          <li><strong>Régulation du passage de l'air</strong> vers les voies respiratoires inférieures (augmentation / réduction du débit)</li>
+          <li><strong>Protection des voies respiratoires</strong> lors de la déglutition (empêche la pénétration du bol alimentaire)</li>
+          <li><strong>Phonation</strong> grâce aux cordes vocales (plis vocaux)</li>
+        </ul>
+        <div class="highlight-box info">Chez les oiseaux, la phonation est assurée par un organe différent : le <strong>syrinx</strong>, qui est une modification de la trachée. Le mécanisme vocal est donc très différent de celui des mammifères.</div>
+        <p><strong>Position selon les espèces :</strong></p>
+        <ul>
+          <li><strong>Carnivores et porc</strong> – plus crânial et superficiel, sous le cou, facilement accessible mais plus exposé aux traumatismes</li>
+          <li><strong>Ruminants, chevaux, rongeurs et lagomorphes</strong> – localisé dans la gorge, relativement en profondeur, parfois protégé par la mandibule</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🦴</span> Les Cartilages du Larynx</h3>
+        <p>Le larynx est composé de <strong>4 cartilages principaux</strong> (+ des cartilages accessoires selon les espèces) :</p>
+        
+        <div class="highlight-box">
+          <strong>1. Cartilage épiglottique</strong> – le plus rostral, constitue la base de l'épiglotte (épithélium + cartilage). Impair et symétrique. En cartilage élastique (se plie et reprend sa forme). Attaché au basihyoïde par le ligament hyo-épiglottique et au cartilage thyroïde par le ligament thyro-épiglottique. L'apex varie selon les espèces : arrondi (cheval), bilobé avec processus cunéiformes (ruminants, carnivores, porc).
+        </div>
+        <div class="highlight-box warning">
+          <strong>2. Cartilage thyroïde</strong> – structure en bouclier entourant ventralement et latéralement les autres cartilages. Forme la majeure partie des parois latérales et du plancher du larynx. Impair et symétrique. Cartilage hyalin (peut s'ossifier avec l'âge). Forme la pomme d'Adam chez l'homme. Possède des cornes rostrales (→ os hyoïde) et caudales (→ cartilage cricoïde).
+        </div>
+        <div class="highlight-box success">
+          <strong>3. Cartilages aryténoïdes</strong> – SEUL cartilage PAIR du larynx. Portent les processus vocaux (insertion des cordes vocales). Très mobiles : participent à l'ouverture et la fermeture de la glotte. Cartilage mixte : hyalin pour la base et le corps, élastique pour l'apex. 4 angles : dorso-médial (surface articulaire avec cricoïde), dorso-latéral (processus musculaire des muscles crico-aryténoïdiens), ventral (processus vocal), caudal (processus corniculé).
+        </div>
+        <div class="highlight-box">
+          <strong>4. Cartilage cricoïde</strong> – partie la plus caudale du larynx. Forme un anneau de cartilage complet en contact avec la trachée. Impair et symétrique. Cartilage hyalin (peut s'ossifier). Composé d'une lame dorsale et d'un arc ventral. En contact avec le premier anneau cartilagineux de la trachée. Peu de variations entre les espèces domestiques.
+        </div>
+        
+        <p><strong>Cartilages accessoires :</strong></p>
+        <ul>
+          <li><strong>Cartilage cunéiforme</strong> – fusionné aux aryténoïdes (carnivores, porc, lagomorphes) ; homologue des processus cunéiformes de l'épiglotte chez le cheval ; peut être isolé dans le repli ary-épiglottique chez le cheval</li>
+          <li><strong>Cartilage interaryténoïdien (sésamoïde)</strong> – présent chez le chien et le porc, situé entre les deux cartilages aryténoïdes au niveau de la commissure dorsale</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🫁</span> La Cavité Laryngée</h3>
+        <p>La cavité laryngée est l'espace creux à l'intérieur du larynx, s'étendant de l'aditus laryngis jusqu'à l'origine de la trachée.</p>
+        <ul>
+          <li><strong>Aditus laryngis</strong> – entrée de la cavité, délimitée par l'épiglotte, le repli ary-épiglottique et les cartilages aryténoïdes</li>
+          <li><strong>Vestibule</strong> – forme un espace appelé <em>atrium laryngé</em>, couloir menant vers l'appareil vocal. Contient les ventricules laryngés latéraux (chien, porc, cheval)</li>
+          <li><strong>Glotte</strong> – constitue l'appareil vocal (plis vocaux = cordes vocales). La fente glottique est délimitée par les aryténoïdes et les plis vocaux</li>
+          <li><strong>Cavité infraglottique</strong> – transition entre larynx et voies respiratoires inférieures. Entièrement soutenue par le cartilage cricoïde</li>
+        </ul>
+        <div class="highlight-box warning">
+          Les <strong>ventricules laryngés latéraux (saccules laryngés)</strong> sont des poches muqueuses paires dans la paroi du larynx. Chez le cheval, ils peuvent amplifier les turbulences et vibrations anormales lors du passage de l'air, contribuant au <strong>bruit du cornage</strong> (hémiplegia laryngea).
+        </div>
+        <p><strong>Muqueuses de la cavité laryngée :</strong></p>
+        <ul>
+          <li>Muqueuse cutanée – dans la région de l'aditus et du vestibule (partie rostrale)</li>
+          <li>Muqueuse respiratoire – dans la cavité infraglottique (partie caudale)</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🔗</span> Articulations & Ligaments du Larynx</h3>
+        <table class="compare-table">
+          <thead><tr><th>Structure</th><th>Éléments reliés</th><th>Fonction</th></tr></thead>
+          <tbody>
+            <tr><td>Ligament crico-trachéal</td><td>Cartilage cricoïde ↔ 1er anneau trachéal</td><td>Connexion fibro-élastique (pas une vraie articulation) ; souple ventralement, permet les mouvements de tête</td></tr>
+            <tr><td>Art. crico-thyroïdienne</td><td>Cornes caudales du thyroïde ↔ lame du cricoïde</td><td>Deux articulations synoviales ; bascule du thyroïde sur le cricoïde, modifie la tension des cordes vocales. Membrane chez carnivores/lagomorphes ; ligament chez ruminants/chevaux</td></tr>
+            <tr><td>Art. cricoaryténoïdienne</td><td>Cartilages aryténoïdes ↔ cricoïde</td><td>Mouvements d'abduction/adduction et rotation ; essentiels pour ouvrir/fermer la glotte</td></tr>
+            <tr><td>Art. thyro-épiglottique</td><td>Cartilage épiglottique ↔ cartilage thyroïde</td><td>Structure fibreuse élastique (pas un vrai ligament) ; permet à l'épiglotte de revenir en position initiale après la déglutition</td></tr>
+            <tr><td>Art. thyro-hyoïdiennes</td><td>Os hyoïde ↔ cartilage thyroïde</td><td>Membrane thyro-hyoïdienne + ligament hyo-épiglottique ; mobilité cranio-caudale cruciale pour la déglutition</td></tr>
+            <tr><td>Pli vocal</td><td>Processus vocal de l'aryténoïde ↔ thyroïde</td><td>Corde vocale, produit le son lors de la phonation</td></tr>
+            <tr><td>Pli vestibulaire</td><td>Épiglotte/lame thyroïdienne ↔ aryténoïde</td><td>Ligament ary-épiglottique (cheval) ; fausse corde vocale</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">💪</span> Les Muscles du Larynx</h3>
+        <p><strong>Muscles extrinsèques</strong> – assurent les mouvements globaux du larynx dans le cou :</p>
+        <ul>
+          <li><strong>Muscle thyro-hyoïdien</strong> (cartilage thyroïde – os hyoïde) + <strong>muscle hyo-épiglottique</strong> (os hyoïde – épiglotte) → tirent le larynx en position dorso-rostrale pendant la déglutition → fermeture de l'épiglotte</li>
+          <li><strong>Muscle cérato-hyoïdien</strong> (ceratohyal – cartilage thyroïde) + <strong>muscle sternothyroïdien</strong> (sternum – appareil hyoïdien) → mouvement caudal du larynx à la fin de la déglutition</li>
+        </ul>
+        <p><strong>Muscles intrinsèques</strong> – agrandissement/rétrécissement de la fente glottique et tension/relâchement des plis vocaux :</p>
+        <table class="compare-table">
+          <thead><tr><th>Muscle</th><th>Insertions</th><th>Fonction</th><th>Innervation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Crico-thyroïdien</strong></td><td>Cricoïde – thyroïde</td><td>Tend les plis vocaux → sons plus aigus</td><td>Nerf laryngé CRÂNIAL (seul muscle intrinsèque)</td></tr>
+            <tr><td><strong>Crico-aryténoïdien dorsal</strong></td><td>Cricoïde – aryténoïdes</td><td>Principal ABDUCTEUR des plis vocaux (dilatateur de la glotte)</td><td>Nerf laryngé récurrent (caudal)</td></tr>
+            <tr><td><strong>Crico-aryténoïdien latéral</strong></td><td>Cricoïde – aryténoïdes</td><td>Réduit la fente glottique (adducteur)</td><td>Nerf laryngé récurrent</td></tr>
+            <tr><td><strong>Aryténoïdien transverse</strong></td><td>Entre les deux aryténoïdes</td><td>Adduction des deux aryténoïdes → rétrécit la fente glottique</td><td>Nerf laryngé récurrent</td></tr>
+            <tr><td><strong>Thyro-aryténoïdien</strong></td><td>Thyroïde – aryténoïdes</td><td>Augmente tension des plis vocaux, rétrécit glotte. Divisé en muscle ventriculaire + muscle vocal chez cheval et chien</td><td>Nerf laryngé récurrent</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">⚡</span> Innervation & Vascularisation</h3>
+        <p>Le larynx est innervé par les <strong>nerfs laryngés</strong>, branches du <strong>nerf crânien X (nerf vague)</strong> :</p>
+        <ul>
+          <li><strong>Nerfs laryngés crâniaux</strong> – branche externe : innerve les constricteurs du pharynx et les muscles <em>crico-thyroïdiens</em> ; branche interne : passe au-dessus de l'incisure thyroïdienne et innerve la muqueuse laryngée</li>
+          <li><strong>Nerfs laryngés récurrents</strong> → deviennent crânialement les nerfs laryngés caudaux : assurent l'innervation motrice de TOUS les muscles intrinsèques SAUF les crico-thyroïdiens</li>
+        </ul>
+        <div class="highlight-box warning">
+          Le nerf laryngé récurrent <strong>gauche</strong> est plus long et sinueux car il passe autour de l'aorte → plus exposé aux lésions mécaniques → <strong>hémiplegia laryngée gauche plus fréquente chez le cheval</strong> (dégénérescence wallérienne). Cela provoque une paralysie du muscle crico-aryténoïdien dorsal gauche → le cartilage aryténoïde gauche ne peut plus s'écarter normalement → <strong>cornage laryngé</strong>.
+        </div>
+        <p>Vascularisation : <strong>artère thyroïde crâniale</strong> (branche laryngée), issue de l'artère carotide commune.</p>
+        <p><strong>Le ronronnement du chat</strong> implique les muscles thyro-aryténoïdiens (contraction rapide rhythmique), les crico-aryténoïdiens latéraux (glotte partiellement fermée) et les crico-aryténoïdiens dorsaux (ouverture glottique). Les vibrations se produisent à la fois à l'inspiration ET à l'expiration. Le diaphragme génère des pressions respiratoires régulières et rapides.</p>
+        <div class="highlight-box warning">
+          Le <strong>débourrement vocal ("debarking")</strong> consiste à retirer partiellement ou totalement les plis vocaux du chien pour réduire les aboiements. Cette pratique est <strong>interdite en France</strong> (autorisée aux USA et Canada). Elle constitue une atteinte au bien-être animal (douleurs, complications respiratoires).
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🍽️</span> La Déglutition – Séquence musculaire</h3>
+        <ol style="color: var(--text2); padding-left: 20px; font-size: 0.9rem;">
+          <li style="margin-bottom:10px;"><strong>Début de la déglutition</strong> – muscles thyro-hyoïdiens + hyo-épiglottiques → larynx en position dorso-rostrale → épiglotte se rabat (position intralaryngée occlusive = bascule vers l'arrière)</li>
+          <li style="margin-bottom:10px;"><strong>Fermeture de la glotte</strong> – muscles crico-aryténoïdiens latéraux + thyro-aryténoïdiens + aryténoïdiens transverses → fermeture active de la glotte. Les crico-aryténoïdiens dorsaux (seuls abducteurs) sont INACTIFS pendant cette phase.</li>
+          <li><strong>Fin de la déglutition</strong> – muscles céraco-hyoïdiens + sternothyroïdiens → retour du larynx en position de repos</li>
+        </ol>
+        <p style="margin-top:12px; font-size:0.85rem; color:var(--text3);">Un animal réalise entre 500 et 2 000 déglutitions par jour.</p>
+      </div>
+    </div>
+
+    <!-- CHAPTER 3 -->
+    <div class="page" id="page-ch3">
+      <div class="course-header">
+        <div class="hero-tag">CHAPITRE III</div>
+        <h2>Trachée & Poumons</h2>
+        <p>Anatomie des voies respiratoires inférieures : trachée, bronches, poumons, plèvre, diaphragme</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🔵</span> La Trachée</h3>
+        <p>La trachée est un tube aérien flexible et ouvert, soutenu par des anneaux cartilagineux, qui relie le larynx aux bronches principales des poumons.</p>
+        <div class="highlight-box info">Le mot <em>Trachos</em> (grec) signifie <strong>"Âpre / Rugueux"</strong> – en référence à la surface de la trachée perceptible à la palpation due aux anneaux cartilagineux.</div>
+        
+        <p><strong>Dimensions variables :</strong></p>
+        <ul>
+          <li>Dépendent de la taille de l'animal (surtout la taille du cou)</li>
+          <li>Dépendent de l'attitude (position de la tête par rapport au tronc)</li>
+          <li>Le diamètre est plus grand à l'expiration (pression intrathoracique positive)</li>
+          <li>Plus grand chez un animal mort (relâchement musculaire)</li>
+        </ul>
+
+        <table class="compare-table">
+          <thead><tr><th>Espèce</th><th>Longueur approx.</th><th>Nb d'anneaux</th><th>Particularités</th></tr></thead>
+          <tbody>
+            <tr><td>Porc</td><td>≈ 15 cm</td><td>≈ 35</td><td>Chevauchement des anneaux</td></tr>
+            <tr><td>Chien</td><td>≈ 25 cm</td><td>≈ 42</td><td>Muscle trachéal à l'extérieur des anneaux</td></tr>
+            <tr><td>Bovin</td><td>≈ 60 cm</td><td>≈ 50</td><td>Bords cartilagineux se relèvent en crête trachéale</td></tr>
+            <tr><td>Cheval</td><td>≈ 75 cm</td><td>≈ 52</td><td>Plaques cartilagineuses supplémentaires</td></tr>
+            <tr><td>Chat</td><td>– </td><td>≈ 40</td><td>–</td></tr>
+            <tr><td>Lapin</td><td>–</td><td>≈ 45</td><td>–</td></tr>
+            <tr><td>Chameau</td><td>–</td><td>+100</td><td>Long cou</td></tr>
+            <tr><td>Girafe</td><td>≈ 200 cm</td><td>+200</td><td>Record de longueur</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>Structure histologique de la trachée :</strong></p>
+        <ul>
+          <li><strong>Anneaux de cartilage hyalin</strong> – structure semi-circulaire (incomplète en dorsal). Forme varie selon les espèces (chevauchement, séparation large, crête trachéale)</li>
+          <li><strong>Muscle trachéal</strong> (muscle lisse) – ferme la face dorsale. Sa contraction réduit le diamètre pour limiter la dilatation excessive (toux, effort intense). Situé à l'EXTÉRIEUR des anneaux chez le chien ; entre les bords des anneaux chez les autres espèces</li>
+          <li><strong>Membrane fibro-élastique</strong> – entoure la trachée sous le cartilage cricoïde</li>
+          <li><strong>Ligaments annulaires élastiques</strong> – relient les anneaux entre eux</li>
+          <li><strong>Muqueuse respiratoire</strong> – épithélium pseudostratifié cilié avec cellules caliciformes (productrices de mucus) et cellules ciliées (transport mucociliaire vers la gorge)</li>
+          <li><strong>Tunique adventive</strong> (portion cervicale) / couche séreuse/plèvre (portion thoracique)</li>
+        </ul>
+
+        <div class="highlight-box warning">
+          <strong>Collapsus trachéal</strong> – chez le chien (âge/surpoids/petites races), la pression exercée par l'œsophage lors de la déglutition peut comprimer la trachée car le muscle trachéal est situé à l'extérieur des anneaux, rendant la paroi dorsale plus vulnérable.
+        </div>
+
+        <p><strong>Trajet de la trachée :</strong></p>
+        <ul>
+          <li>Région cervicale – axe droit, ventrale par rapport à l'œsophage</li>
+          <li>Entrée du thorax – passe par le médiastin dorsal, légère courbure dorsale. L'œsophage se décale à gauche.</li>
+          <li>Médiastin moyen – dorsale par rapport à la base du cœur, fixée par tissu conjonctif</li>
+          <li>Fin – se termine par la <strong>carène (carina)</strong>, bifurquant en deux bronches principales, juste au-dessus du tronc pulmonaire et caudalement à l'arc aortique</li>
+        </ul>
+        <p>Innervation par les <strong>nerfs laryngés récurrents</strong>. Vascularisation selon les espèces : artères thyroïdiennes crâniales + bronchiques (chien), rameaux trachéaux de l'artère thyroïdienne (cheval), artères bronchiques (bovin).</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🫁</span> Les Poumons – Généralités</h3>
+        <p>Les poumons sont les organes de l'<strong>hématose</strong> (échanges gazeux entre l'air et le sang). Ils ont une grande capacité élastique (difficile à découper).</p>
+        <p><strong>Plèvre :</strong> membrane séreuse à double feuillet entourant chaque poumon :</p>
+        <ul>
+          <li><strong>Plèvre pariétale</strong> – tapisse la paroi interne de la cage thoracique</li>
+          <li><strong>Plèvre viscérale</strong> – recouvre la surface du poumon</li>
+        </ul>
+        <p><strong>Médiastin</strong> – zone anatomique au centre du thorax, entre les deux poumons. Formé par les deux feuillets de la plèvre pariétale. Chaque poumon y est attaché par :</p>
+        <ul>
+          <li><strong>La racine du poumon</strong> – ensemble de structures (bronche, vaisseaux, nerfs) pénétrant par le hile</li>
+          <li><strong>Le ligament pulmonaire</strong> – repli de la plèvre reliant le poumon aux structures centrales du thorax (plus développé chez le chien)</li>
+        </ul>
+        <p><strong>Couleur des poumons :</strong></p>
+        <ul>
+          <li>Rose à rouge vif – état normal</li>
+          <li>Rouge vif/foncé – poumon fœtal n'ayant jamais été ventilé (critère de nécropsie pour savoir si un nouveau-né a respiré)</li>
+          <li>Gris – individus âgés (dépôt de particules)</li>
+          <li>Taches noires – <strong>anthracose</strong> (dépôt de carbone)</li>
+        </ul>
+        <p><strong>Densité pulmonaire :</strong></p>
+        <ul>
+          <li>Densité &lt; 1 – poumons exsangues (dissections) → flottent dans l'eau</li>
+          <li>Densité ≈ 0,5 – poumons normaux → flottent dans l'eau</li>
+          <li>Densité &gt; 1 – œdème, mort-né non respiré, noyade, formol → coulent dans l'eau</li>
+        </ul>
+        <div class="highlight-box info">La <strong>docimasie pulmonaire</strong> (test de flottaison) permet de vérifier si un cétacé (dauphin, baleine) s'est noyé ou non.</div>
+        <p>Après la mort, le sang s'accumule dans les <strong>zones déclives</strong> des poumons : <strong>hypostase</strong>.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">📐</span> Faces et Bords des Poumons</h3>
+        <p><strong>Trois faces :</strong></p>
+        <ul>
+          <li><strong>Face costale</strong> – en contact avec la face interne des côtes (empreinte costale)</li>
+          <li><strong>Face médiale</strong> – divisée en partie vertébrale (appuyée sur les vertèbres) et partie médiastinale (moulée par les organes : empreintes aortique, œsophagienne, cardiaque, trachéale). Porte le hile.</li>
+          <li><strong>Face diaphragmatique</strong> – en contact avec le diaphragme, lisse et concave</li>
+        </ul>
+        <p><strong>Deux bords :</strong></p>
+        <ul>
+          <li><strong>Bord dorsal</strong> – "épais" : long, épais et convexe</li>
+          <li><strong>Bord mince</strong> – "tranchant" : court et fin, subdivisé en bord ventral et bord basal diaphragmatique (caudal)</li>
+        </ul>
+        <div class="highlight-box warning">L'incisure cardiaque est beaucoup plus marquée chez les ruminants et les équidés à cause de la position plus profonde du cœur dans le thorax → accès chirurgical beaucoup plus simple pour les carnivores.</div>
+        <div class="highlight-box info">Chez les ruminants et les porcs, il existe un <strong>hile accessoire</strong> pour le lobe crânial droit (bronche trachéale accessoire).</div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🍃</span> Lobation Pulmonaire</h3>
+        <p>Les lobes sont des subdivisions du poumon délimitées par des <strong>scissures interlobaires</strong>, possédant leurs propres bronches et vaisseaux.</p>
+        <table class="compare-table">
+          <thead><tr><th>Espèce</th><th>Lobulation</th><th>Scissures</th><th>Poumon gauche</th><th>Poumon droit</th><th>Particularités</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cheval</strong></td><td>Lisse</td><td>Absentes en surface</td><td>2 lobes : crânial + caudal</td><td>3 lobes : crânial, accessoire, caudal</td><td>Très volumineux, adaptés à la course</td></tr>
+            <tr><td><strong>Ruminants</strong></td><td>Très marquée</td><td>Très nettes et profondes</td><td>2 lobes : crânial (culmen + lingula) + caudal</td><td>4 lobes : crânial, moyen (crânial+caudal), caudal, accessoire</td><td>Bronche trachéale accessoire, quadrillage conjonctif visible</td></tr>
+            <tr><td><strong>Carnivores</strong></td><td>Non visible</td><td>Très profondes</td><td>2 lobes : crânial (culmen + lingula) + caudal</td><td>4 lobes : crânial, moyen, caudal, accessoire</td><td>Scissures très profondes, lobes très mobiles, aspect pédiculé</td></tr>
+            <tr><td><strong>Porc</strong></td><td>Visible</td><td>Claires et profondes</td><td>2 lobes : crânial + caudal</td><td>4 lobes : crânial, moyen, caudal, accessoire</td><td>Bronche trachéale accessoire</td></tr>
+            <tr><td><strong>Rongeurs</strong></td><td>Lisse</td><td>Très nettes et profondes</td><td><strong>1 seul lobe</strong></td><td>4 lobes : crânial, moyen, caudal, accessoire</td><td>Fortement asymétriques</td></tr>
+            <tr><td><strong>Lagomorphes</strong></td><td>Lisse</td><td>Très nettes et profondes</td><td>2 lobes : crânial + caudal</td><td>4 lobes : crânial, moyen, caudal, accessoire</td><td>–</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box">Lien entre <strong>lobation</strong> et <strong>flexibilité de la colonne vertébrale</strong> : les scissures interlobaires permettent des changements de volume pulmonaire lors des mouvements de la colonne chez les carnivores.</div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🌳</span> Les Bronches & l'Arbre Bronchique</h3>
+        <p>Les bronches sont des prolongements de la trachée qui acheminent l'air et structurent le poumon en formant un <strong>arbre bronchique</strong>.</p>
+        <table class="compare-table">
+          <thead><tr><th>Niveau</th><th>Diamètre approx.</th><th>Zone</th></tr></thead>
+          <tbody>
+            <tr><td>01. Trachée</td><td>Variable</td><td rowspan="4" style="vertical-align:middle; color:var(--orange)">Zone conductrice</td></tr>
+            <tr><td>02. Bronches primaires</td><td>≈ 10 mm</td></tr>
+            <tr><td>03. Bronches lobaires (2aires)</td><td>≈ 5 mm</td></tr>
+            <tr><td>04. Bronches segmentaires (3aires)</td><td>≈ 2 mm</td></tr>
+            <tr><td>05. Bronchioles terminales</td><td>≈ 0,5 mm</td><td rowspan="3" style="vertical-align:middle; color:var(--pink)">Zone respiratoire (parenchyme)</td></tr>
+            <tr><td>06. Bronchioles respiratoires</td><td>≈ 0,5 mm</td></tr>
+            <tr><td>Conduits alvéolaires → alvéoles</td><td>0,4 → 0,2-0,3 mm</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Particularités histologiques des bronches :</strong></p>
+        <ul>
+          <li>Épithélium pseudostratifié cilié avec cellules caliciformes (comme la trachée)</li>
+          <li>Cartilage sous forme de <strong>plaques discontinues</strong> → disparaît progressivement → <strong>absent dans les bronchioles</strong></li>
+          <li><strong>Muscle bronchique lisse</strong> formant un anneau complet → contrôlé par le SNA → module le diamètre</li>
+          <li>Système sympathique → <strong>bronchodilatation</strong></li>
+          <li>Système parasympathique (nerf vague) → <strong>bronchoconstriction</strong></li>
+        </ul>
+        <div class="highlight-box warning">Chez les <strong>mammifères marins</strong>, les bronches conservent des anneaux cartilagineux complets jusqu'à leur extrémité (adaptation à la plongée sous-marine).</div>
+        <div class="highlight-box danger" style="border-left-color:var(--red);">L'<strong>asthme équin (emphysème)</strong> : un allergène déclenche une bronchoconstriction des muscles bronchiques → difficultés respiratoires sévères.</div>
+        <div class="highlight-box warning">Chez les ruminants et les porcs, la <strong>bronche lobaire crâniale droite naît directement de la trachée</strong> → bronche trachéale accessoire → le lobe crânial droit est plus exposé aux agents inhalés → souvent siège de lésions respiratoires précoces.</div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">🛡️</span> La Plèvre</h3>
+        <p>Membrane séreuse à double feuillet entourant les poumons et tapissant la cavité thoracique. Forme les <strong>sacs pleuraux</strong> permettant le glissement sans friction lors de la respiration.</p>
+        <ul>
+          <li><strong>Plèvre pariétale</strong> – épaisse, sensible à la douleur, fixée à la paroi via le fascia endothoracique. Subdivisions : plèvre costale, diaphragmatique, médiastinale, péricardique</li>
+          <li><strong>Plèvre viscérale</strong> – fine et insensible, recouvre directement les poumons</li>
+          <li><strong>Cavité pleurale</strong> – entre les deux plèvres, film de liquide + pression inférieure à la pression atmosphérique → poumons suivent passivement la cage thoracique</li>
+        </ul>
+        <p><strong>Récessus pleuraux</strong> – poches entre les feuillets où les poumons ne s'étendent pas entièrement :</p>
+        <ul>
+          <li><strong>Récessus costo-diaphragmatique</strong> – entre les côtes et le diaphragme. Le plus important cliniquement → permet les ponctions pleurales sécurisées en cas d'épanchement (liquide séreux/sang/pus). Le bord caudal du poumon y glisse à l'inspiration sans jamais atteindre le fond.</li>
+          <li><strong>Récessus costo-médiastinal</strong> – entre plèvre costale et médiastinale. Moins accessible, surtout visible chez l'homme.</li>
+          <li><strong>Coupole pleurale</strong> – au-dessus de l'apex pulmonaire (plus développée à droite). N'est PAS un récessus pleural.</li>
+        </ul>
+        <div class="highlight-box warning"><strong>Pneumothorax / Atélectasie</strong> – l'air pénètre dans la cavité pleurale (traumatisme, rupture alvéolaire) → annule la pression négative → le poumon s'affaisse. Chez le <strong>chien</strong>, le médiastin est perméable → risque de pneumothorax bilatéral. Chez les <strong>bovins</strong>, le médiastin est épais et imperméable → la propagation est empêchée.</div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">⬛</span> Le Diaphragme</h3>
+        <p>Muscle respiratoire en forme de dôme séparant la cavité thoracique de la cavité abdominale. <strong>Permet l'inspiration en se contractant</strong> (s'aplatit vers le bas, augmente le volume thoracique).</p>
+        <p><strong>Quatre parties :</strong></p>
+        <ul>
+          <li><strong>Partie costale</strong> – s'attache à la face interne des côtes (grande portion latérale)</li>
+          <li><strong>Partie sternale</strong> – naît sur la face dorsale du sternum (plus petite)</li>
+          <li><strong>Partie lombaire (piliers diaphragmatiques)</strong> – s'insère sur les vertèbres lombaires. Portion droite plus développée, formée de plusieurs faisceaux</li>
+          <li><strong>Centre tendineux</strong> – tissu conjonctif dense, point d'insertion des parties musculaires. Généralement divisé en faisceaux distincts (sauf chez le chien)</li>
+        </ul>
+        <p><strong>Orifices (hiatus) :</strong> permettent le passage de structures entre thorax et abdomen :</p>
+        <ul>
+          <li>Hiatus aortique – passage de l'aorte thoracique</li>
+          <li>Hiatus œsophagien – passage de l'œsophage</li>
+          <li>Passage de la veine cave caudale</li>
+        </ul>
+        <div class="highlight-box warning"><strong>Arc lombo-costal</strong> – zone de transition moins dense du diaphragme où plèvre et péritoine se superposent → peut permettre la propagation d'infections entre thorax et abdomen.</div>
+        <div class="highlight-box info">Le <strong>hoquet</strong> est causé par l'irritation du nerf phrénique → contractions involontaires du diaphragme → fermeture réflexe de la glotte via les nerfs laryngés récurrents → bruit caractéristique.</div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="sec-icon">💉</span> Vascularisation & Innervation Pulmonaire</h3>
+        <p><strong>Double vascularisation pulmonaire :</strong></p>
+        <ul>
+          <li><strong>Circulation fonctionnelle (A)</strong> – artères et veines pulmonaires. Transporte le sang désoxygéné du cœur droit aux poumons pour l'oxygéner (hématose), puis retour au cœur gauche.</li>
+          <li><strong>Circulation nourricière (B)</strong> – artères et veines bronchiques. Apportent oxygène et nutriments aux tissus pulmonaires. Au-delà des bronchioles, ce sont les capillaires pulmonaires du système fonctionnel qui assurent l'apport aux tissus.</li>
+        </ul>
+        <p>Les vaisseaux bronchiques s'anastomosent avec la circulation pulmonaire.</p>
+        <p><strong>Innervation :</strong></p>
+        <ul>
+          <li><strong>Nerf sympathique</strong> – "combat ou fuite" → bronchodilatation + vasoconstriction → augmente les échanges gazeux</li>
+          <li><strong>Nerf vague (X)</strong> – "digestion et repos" → bronchoconstriction → diminue les échanges gazeux</li>
+          <li><strong>Nerf phrénique</strong> – contrôle la contraction du diaphragme (inspiration) + sensibilité de la plèvre pariétale</li>
+        </ul>
+        <p><strong>Champs pulmonaires (auscultation) :</strong></p>
+        <table class="compare-table">
+          <thead><tr><th>Espèce</th><th>Bord crânial</th><th>Apex dorsal</th><th>Bord caudal</th></tr></thead>
+          <tbody>
+            <tr><td>Chien</td><td>6ème (parfois 7ème)</td><td>12ème (parfois 11ème)</td><td>9ème</td></tr>
+            <tr><td>Chat</td><td>6ème</td><td>11ème</td><td>9ème</td></tr>
+            <tr><td>Cheval</td><td>7ème</td><td>17ème</td><td>13ème</td></tr>
+            <tr><td>Bovin</td><td>7ème</td><td>12ème (parfois 11ème)</td><td>9ème</td></tr>
+            <tr><td>Porc</td><td>6ème</td><td>12ème</td><td>10ème</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS PAGE -->
+    <div class="page" id="page-flashcards">
+      <div class="course-header">
+        <div class="hero-tag">RÉVISION</div>
+        <h2>Flashcards</h2>
+        <p id="fcSubtitle">180 cartes couvrant l'intégralité du cours</p>
+      </div>
+
+      <div class="fc-controls">
+        <button class="btn active" id="viewStudy" onclick="switchFcView('study')">🎴 Mode étude</button>
+        <button class="btn" id="viewGrid" onclick="switchFcView('grid')">📋 Toutes les cartes</button>
+        <button class="btn" onclick="shuffleCards()">🔀 Mélanger</button>
+        <button class="btn" onclick="filterStarred()">★ Favorites</button>
+        <button class="btn danger" onclick="filterHard()">🔴 Difficiles</button>
+        <button class="btn" onclick="resetFilters()">↺ Réinitialiser</button>
+      </div>
+
+      <div class="filter-group" style="margin-bottom:16px;">
+        <span class="filter-chip active" onclick="filterChapter('all',this)">Tous</span>
+        <span class="filter-chip" onclick="filterChapter('ch1',this)">Chap. I – Voies nasales</span>
+        <span class="filter-chip" onclick="filterChapter('ch2',this)">Chap. II – Larynx</span>
+        <span class="filter-chip" onclick="filterChapter('ch3',this)">Chap. III – Trachée & Poumons</span>
+      </div>
+
+      <div class="fc-stats-bar">
+        <div class="fc-stat">Total : <strong id="fcTotal">0</strong></div>
+        <div class="fc-stat">Maîtrisées : <strong id="fcKnown" style="color:var(--green)">0</strong></div>
+        <div class="fc-stat">Difficiles : <strong id="fcHardCount" style="color:var(--red)">0</strong></div>
+        <div class="fc-stat">Favorites : <strong id="fcStarCount" style="color:var(--yellow)">0</strong></div>
+        <div class="fc-stat">Index : <strong id="fcIndex">1</strong></div>
+      </div>
+
+      <div class="progress-bar"><div class="progress-fill" id="fcProgressBar" style="width:0%"></div></div>
+
+      <!-- STUDY VIEW -->
+      <div id="studyView">
+        <div class="fc-arena">
+          <div class="fc-card-wrap" id="fcCardWrap" onclick="flipCard()">
+            <div class="fc-card-inner" id="fcCardInner">
+              <div class="fc-face fc-front">
+                <div class="fc-cat" id="fcCat"></div>
+                <div class="fc-question" id="fcQuestion"></div>
+                <div class="fc-hint">Cliquer pour révéler la réponse</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-cat" id="fcCatBack"></div>
+                <div class="fc-answer" id="fcAnswer"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-actions">
+            <button class="btn danger" onclick="markHard()">🔴 Difficile</button>
+            <button class="btn" onclick="toggleStar()">★ Favori</button>
+            <button class="btn success" onclick="markKnown()">✓ Maîtrisée</button>
+          </div>
+
+          <div class="fc-nav">
+            <div class="fc-nav-btn" onclick="prevCard()">←</div>
+            <div class="fc-counter" id="fcCounter">1 / 180</div>
+            <div class="fc-nav-btn" onclick="nextCard()">→</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID VIEW -->
+      <div id="gridView" style="display:none;">
+        <div class="fc-grid" id="fcGrid"></div>
+      </div>
+    </div>
+
+    <!-- QUIZ PAGE -->
+    <div class="page" id="page-quiz">
+      <div class="course-header">
+        <div class="hero-tag">QUIZ</div>
+        <h2>Quiz Interactif</h2>
+        <p>Testez vos connaissances avec des questions à choix multiples</p>
+      </div>
+      <div id="quizStart">
+        <div class="quiz-start-card">
+          <h2>🧪 Lancer le Quiz</h2>
+          <p>Questions sur l'ensemble du cours d'anatomie respiratoire vétérinaire</p>
+          <div class="quiz-options">
+            <select class="quiz-opt-select" id="quizChapterSelect">
+              <option value="all">Tous les chapitres</option>
+              <option value="ch1">Chap. I – Voies nasales</option>
+              <option value="ch2">Chap. II – Larynx</option>
+              <option value="ch3">Chap. III – Trachée & Poumons</option>
+            </select>
+            <select class="quiz-opt-select" id="quizCountSelect">
+              <option value="10">10 questions</option>
+              <option value="20" selected>20 questions</option>
+              <option value="30">30 questions</option>
+              <option value="all">Toutes les questions</option>
+            </select>
+          </div>
+          <button class="start-btn" onclick="startQuiz()">Commencer →</button>
+        </div>
+      </div>
+      <div id="quizArena" style="display:none;">
+        <div class="quiz-arena">
+          <div class="progress-bar" style="margin-bottom:16px;"><div class="progress-fill" id="quizProgressBar" style="width:0%"></div></div>
+          <div class="quiz-q-card">
+            <div class="quiz-q-num" id="quizQNum"></div>
+            <div class="quiz-q-text" id="quizQText"></div>
+          </div>
+          <div class="quiz-choices" id="quizChoices"></div>
+          <div class="quiz-explanation" id="quizExplanation"></div>
+          <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()">Question suivante →</button>
+        </div>
+      </div>
+      <div id="quizResult" style="display:none;">
+        <div class="quiz-result-card">
+          <div class="quiz-score-circle">
+            <div class="quiz-score-num" id="resultScore"></div>
+            <div class="quiz-score-pct" id="resultPct"></div>
+          </div>
+          <h2 id="resultMsg"></h2>
+          <p id="resultDetail" style="color:var(--text2); margin:16px 0;"></p>
+          <button class="start-btn" onclick="resetQuiz()">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLEAUX PAGE -->
+    <div class="page" id="page-tableaux">
+      <div class="course-header">
+        <div class="hero-tag">SYNTHÈSE</div>
+        <h2>Tableaux Comparatifs</h2>
+        <p>Vue d'ensemble des différences anatomiques inter-espèces</p>
+      </div>
+
+      <div class="section-block">
+        <h3>🦴 Cartilages du Larynx – Résumé</h3>
+        <table class="compare-table">
+          <thead><tr><th>Cartilage</th><th>Type</th><th>Pair/Impair</th><th>Rôle principal</th><th>Spécificité</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Épiglottique</strong></td><td>Élastique</td><td>Impair</td><td>Base de l'épiglotte (clapet déglutition)</td><td>Le plus rostral. Apex variable selon espèce.</td></tr>
+            <tr><td><strong>Thyroïde</strong></td><td>Hyalin</td><td>Impair</td><td>Protège les cartilages laryngés (bouclier)</td><td>Pomme d'Adam chez l'homme. Peut s'ossifier.</td></tr>
+            <tr><td><strong>Aryténoïdes</strong></td><td>Mixte (hyalin + élastique)</td><td><strong>PAIR</strong></td><td>Portent les cordes vocales, ouvrent/ferment glotte</td><td>Seul cartilage pair. 4 angles fonctionnels.</td></tr>
+            <tr><td><strong>Cricoïde</strong></td><td>Hyalin</td><td>Impair</td><td>Partie caudale du larynx, lien avec trachée</td><td>Peu de variations entre espèces. Anneau complet.</td></tr>
+            <tr><td><strong>Cunéiforme</strong></td><td>Élastique</td><td>Pair (accessoire)</td><td>Fusionné aux aryténoïdes ou repli ary-épiglottique</td><td>Absent chez le cheval (remplacé par processus cunéiformes de l'épiglotte)</td></tr>
+            <tr><td><strong>Interaryténoïdien</strong></td><td>Hyalin</td><td>Impair (accessoire)</td><td>Entre les deux aryténoïdes</td><td>Présent uniquement chez le chien et le porc</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h3>💪 Muscles Intrinsèques du Larynx – Résumé</h3>
+        <table class="compare-table">
+          <thead><tr><th>Muscle</th><th>Action</th><th>Effet sur la glotte</th><th>Innervation</th></tr></thead>
+          <tbody>
+            <tr><td>Crico-thyroïdien</td><td>Tend les plis vocaux</td><td>Sons plus aigus</td><td>Nerf laryngé crânial ⚠️</td></tr>
+            <tr><td>Crico-aryténoïdien dorsal</td><td>Abduction des plis vocaux</td><td>OUVRE la glotte</td><td>Nerf laryngé récurrent (caudal)</td></tr>
+            <tr><td>Crico-aryténoïdien latéral</td><td>Adduction des plis vocaux</td><td>Réduit la glotte</td><td>Nerf laryngé récurrent</td></tr>
+            <tr><td>Aryténoïdien transverse</td><td>Adduction des aryténoïdes</td><td>Rétrécit la glotte</td><td>Nerf laryngé récurrent</td></tr>
+            <tr><td>Thyro-aryténoïdien</td><td>Augmente tension des plis vocaux</td><td>Rétrécit la glotte</td><td>Nerf laryngé récurrent</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h3>🫁 Lobes Pulmonaires par Espèce</h3>
+        <table class="compare-table">
+          <thead><tr><th>Espèce</th><th>Lobulation</th><th>Poumon gauche</th><th>Poumon droit</th><th>Bronche trachéale</th></tr></thead>
+          <tbody>
+            <tr><td>Cheval</td><td>Lisse</td><td>Crânial + Caudal (2)</td><td>Crânial + Accessoire + Caudal (3)</td><td>Non</td></tr>
+            <tr><td>Bovin/Mouton</td><td>Très marquée</td><td>Crânial (culmen+lingula) + Caudal (2)</td><td>Crânial + Moyen (cr+caud) + Caudal + Accessoire (4)</td><td>OUI (lobe crânial D)</td></tr>
+            <tr><td>Chien/Chat</td><td>Non visible</td><td>Crânial (culmen+lingula) + Caudal (2)</td><td>Crânial + Moyen + Caudal + Accessoire (4)</td><td>Non (parfois absent)</td></tr>
+            <tr><td>Porc</td><td>Visible</td><td>Crânial + Caudal (2)</td><td>Crânial + Moyen + Caudal + Accessoire (4)</td><td>OUI (lobe crânial D)</td></tr>
+            <tr><td>Rongeurs</td><td>Lisse</td><td><strong>1 lobe seulement</strong></td><td>Crânial + Moyen + Caudal + Accessoire (4)</td><td>Non</td></tr>
+            <tr><td>Lagomorphes</td><td>Lisse</td><td>Crânial + Caudal (2)</td><td>Crânial + Moyen + Caudal + Accessoire (4)</td><td>Non</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h3>🔵 Trachée – Nombre d'anneaux par espèce</h3>
+        <table class="compare-table">
+          <thead><tr><th>Espèce</th><th>Longueur</th><th>Nombre d'anneaux</th><th>Position du muscle trachéal</th></tr></thead>
+          <tbody>
+            <tr><td>Porc</td><td>≈ 15 cm</td><td>≈ 35</td><td>Entre les bords des anneaux</td></tr>
+            <tr><td>Chien</td><td>≈ 25 cm</td><td>≈ 42</td><td>À l'EXTÉRIEUR des anneaux ⚠️</td></tr>
+            <tr><td>Chat</td><td>–</td><td>≈ 40</td><td>–</td></tr>
+            <tr><td>Lapin</td><td>–</td><td>≈ 45</td><td>–</td></tr>
+            <tr><td>Bovin</td><td>≈ 60 cm</td><td>≈ 50</td><td>Entre les bords (crête trachéale)</td></tr>
+            <tr><td>Cheval</td><td>≈ 75 cm</td><td>≈ 52 + plaques supp.</td><td>Chevauchement des anneaux</td></tr>
+            <tr><td>Chameau</td><td>–</td><td>+100</td><td>–</td></tr>
+            <tr><td>Girafe</td><td>≈ 200 cm</td><td>+200</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const FLASHCARDS = [
+  // ===== CHAPITRE I – VOIES NASALES =====
+  {id:1,ch:'ch1',q:"Quels sont les 5 rôles principaux des voies nasales ?",a:"<strong>1. Filtration</strong> (poils, mucus) ; <strong>2. Réchauffement</strong> de l'air (cornets vascularisés) ; <strong>3. Humidification</strong> (mucus) ; <strong>4. Olfaction</strong> (muqueuse olfactive) ; <strong>5. Résonance vocale</strong> (sinus paranasaux).",type:"QR"},
+  {id:2,ch:'ch1',q:"Qu'est-ce qu'un respirateur nasal strict ? Citer un exemple.",a:"Animal respirant exclusivement par le nez. Exemple : <strong>le cheval au repos</strong>. Le chien peut respirer par la bouche pour thermoréguler (halètement).",type:"QR"},
+  {id:3,ch:'ch1',q:"Quelle est la particularité anatomique unique des narines du cheval ?",a:"Le cheval possède un <strong>diverticule nasal</strong> (fausse narine) : une poche cutanée aveugle latérale à la narine réelle. À ne pas confondre avec la véritable narine lors de l'examen clinique.",type:"QR"},
+  {id:4,ch:'ch1',q:"Comment s'appelle le naseau humide et pigmenté caractéristique des bovins ?",a:"Le <strong>mufle</strong> (ou plan nasal des bovins). Il est toujours humide en conditions physiologiques normales.",type:"QR"},
+  {id:5,ch:'ch1',q:"Quels sont les 4 méats nasaux et leurs positions ?",a:"<strong>Méat dorsal</strong> : entre le plafond et le cornet dorsal ; <strong>Méat moyen</strong> : entre les cornets dorsal et ventral ; <strong>Méat ventral</strong> : entre le cornet ventral et le plancher (voie principale de respiration) ; <strong>Méat commun</strong> : en médial, à côté du septum.",type:"QR"},
+  {id:6,ch:'ch1',q:"Quels sont les 3 types de cornets nasaux et leurs rôles ?",a:"<strong>Cornet dorsal</strong> : lame osseuse enroulée simple ; <strong>Cornet ventral</strong> : le plus large, très vascularisé, rôle clé dans le conditionnement de l'air ; <strong>Cornet ethmoïdal</strong> : région caudale, porte la muqueuse olfactive.",type:"QR"},
+  {id:7,ch:'ch1',q:"Quelle est la différence entre muqueuse respiratoire et muqueuse olfactive ?",a:"<strong>Muqueuse respiratoire</strong> : épithélium pseudostratifié cilié avec cellules caliciformes productrices de mucus → filtration, réchauffement, humidification. <strong>Muqueuse olfactive</strong> : région caudale (cornets ethmoïdaux), contient les neurones bipolaires olfactifs → perception des odeurs via le nerf crânien I.",type:"QR"},
+  {id:8,ch:'ch1',q:"Qu'est-ce que l'organe voméronasal (de Jacobson) et quel est son rôle ?",a:"Organe chimiosensoriel accessoire présent chez chien, chat, cheval, bovin. Détecte les <strong>phéromones</strong> → impliqué dans les comportements reproducteurs et sociaux. La réponse du <strong>Flehmen</strong> chez le cheval dirige les odeurs vers cet organe.",type:"QR"},
+  {id:9,ch:'ch1',q:"Qu'est-ce que le Flehmen ?",a:"Comportement observé notamment chez le cheval : l'animal relève la lèvre supérieure pour diriger les odeurs vers l'organe voméronasal de Jacobson, permettant la détection des phéromones.",type:"QR"},
+  {id:10,ch:'ch1',q:"Quels sinus paranasaux présente le cheval ? Quelle pathologie clinique importante y est associée ?",a:"Le cheval possède des sinus frontal, maxillaire, sphénoïdal et ethmoïdal. <strong>Sinusite frontale</strong> et <strong>sinusite maxillaire</strong> (sinusite dentaire) sont fréquentes. La relation entre sinus maxillaire et racines dentaires est cliniquement importante.",type:"QR"},
+  {id:11,ch:'ch1',q:"Qu'est-ce que les poches gutturales du cheval et quelle pathologie redoutable y est associée ?",a:"Les poches gutturales sont des <strong>diverticules de la trompe auditive d'Eustache</strong>, uniques au cheval. Elles peuvent être le siège d'une <strong>mycose des poches gutturales</strong> → épistaxis pouvant être mortelles par érosion vasculaire.",type:"QR"},
+  {id:12,ch:'ch1',q:"Quelles sont les 3 régions du pharynx et leurs fonctions ?",a:"<strong>Nasopharynx</strong> : uniquement respiratoire, en arrière des cavités nasales, communique avec les trompes auditives, peut contenir des amygdales. <strong>Oropharynx</strong> : fonction mixte (air + aliments), entre voile du palais et épiglotte. <strong>Laryngopharynx</strong> : guide le bol alimentaire vers l'œsophage, sa mauvaise coordination = dysphagie.",type:"QR"},
+  {id:13,ch:'ch1',q:"Pharynx vs Larynx : quelle est la différence fondamentale ?",a:"<strong>Pharynx</strong> : conduit souple derrière les cavités nasales, commun pour la respiration ET la déglutition. <strong>Larynx</strong> : tube formé de cartilages et de muscles en position caudale, spécialisé dans la respiration et la vocalisation, se prolonge par la trachée.",type:"QR"},
+  {id:14,ch:'ch1',q:"VRAI ou FAUX : La muqueuse olfactive est présente dans toute la cavité nasale.",a:"<strong>FAUX.</strong> La muqueuse olfactive est localisée uniquement dans la région caudale (niveau des cornets ethmoïdaux et du toit de la cavité nasale). La majeure partie de la cavité nasale est tapissée de muqueuse RESPIRATOIRE.",type:"VF"},
+  {id:15,ch:'ch1',q:"Quel nerf crânien transmet l'information olfactive au bulbe olfactif ?",a:"Le <strong>nerf crânien I (nerf olfactif)</strong>. Les neurones bipolaires de la muqueuse olfactive transmettent l'information via ce nerf jusqu'au bulbe olfactif.",type:"QR"},
+  {id:16,ch:'ch1',q:"Quel est le sinus paranasal le plus important cliniquement chez le bovin ?",a:"Le <strong>sinus frontal</strong>, qui est très développé chez les bovins. La <strong>sinusite frontale</strong> est fréquente en élevage bovin.",type:"QR"},
+  {id:17,ch:'ch1',q:"Quelle est la forme des narines chez le cheval ?",a:"En forme de <strong>C (fente falciforme)</strong>. Elles sont très dilatables lors de l'effort grâce à la mobilité de l'aile du nez.",type:"QR"},
+  {id:18,ch:'ch1',q:"Quelle est la particularité du rhinarium (plan nasal) du porc ?",a:"Le porc possède un <strong>groin cartilagineux</strong> : un rhinarium rigide qui sert d'organe de fouissement (creuser la terre). C'est une adaptation comportementale spécifique.",type:"QR"},
+  {id:19,ch:'ch1',q:"Les trompes auditives (d'Eustache) communiquent avec quelle région du pharynx ?",a:"Avec le <strong>nasopharynx</strong> (rhinopharynx). Ces trompes permettent l'équilibre de pression entre la cavité tympanique et le nasopharynx.",type:"QR"},
+  {id:20,ch:'ch1',q:"Compléter : La dysphagie peut résulter d'une mauvaise coordination du ___.",a:"<strong>Laryngopharynx</strong>. Une mauvaise coordination de cette région peut provoquer une déviation du bol alimentaire vers les voies respiratoires (fausse déglutition).",type:"COMP"},
+
+  // ===== CHAPITRE II – LARYNX =====
+  {id:21,ch:'ch2',q:"Quelles sont les 3 fonctions principales du larynx ?",a:"<strong>1. Régulation du passage de l'air</strong> vers les voies respiratoires inférieures (augmentation/réduction du débit) ; <strong>2. Protection des voies respiratoires</strong> lors de la déglutition ; <strong>3. Phonation</strong> grâce aux cordes vocales (plis vocaux).",type:"QR"},
+  {id:22,ch:'ch2',q:"Quel est le seul cartilage PAIR du larynx ?",a:"Les <strong>cartilages aryténoïdes</strong>. Tous les autres cartilages du larynx (épiglottique, thyroïde, cricoïde) sont impairs et symétriques.",type:"QR"},
+  {id:23,ch:'ch2',q:"Quel type de cartilage constitue le cartilage épiglottique, et pourquoi est-ce important fonctionnellement ?",a:"<strong>Cartilage élastique</strong>. Cela lui permet de se plier lors de la déglutition (bascule pour occlure l'aditus laryngis) et de reprendre rapidement sa forme initiale pour rouvrir les voies respiratoires.",type:"QR"},
+  {id:24,ch:'ch2',q:"Quel type de cartilage compose le cartilage thyroïde ? Quelle conséquence avec l'âge ?",a:"<strong>Cartilage hyalin</strong>. Ce type de cartilage est moins souple et peut <strong>s'ossifier avec l'âge</strong>.",type:"QR"},
+  {id:25,ch:'ch2',q:"Décrire la composition du cartilage aryténoïde (type de cartilage).",a:"<strong>Cartilage mixte</strong> : <strong>hyalin</strong> pour la base et le corps, <strong>élastique</strong> pour l'apex. Cette combinaison lui confère à la fois rigidité structurelle et flexibilité apicale.",type:"QR"},
+  {id:26,ch:'ch2',q:"Quels sont les 4 angles fonctionnels du cartilage aryténoïde ?",a:"<strong>Angle dorso-médial</strong> : surface articulaire avec le cartilage cricoïde ; <strong>Angle dorso-latéral</strong> : processus musculaire (insertion des muscles crico-aryténoïdiens) ; <strong>Angle ventral</strong> : donne naissance au processus vocal ; <strong>Angle caudal</strong> : processus corniculé.",type:"QR"},
+  {id:27,ch:'ch2',q:"À quoi sert le processus vocal de l'aryténoïde ?",a:"Il donne naissance au <strong>pli vocal (corde vocale)</strong>. Le ligament vocal relie ce processus vocal au cartilage thyroïde.",type:"QR"},
+  {id:28,ch:'ch2',q:"Quelle est la partie la plus caudale du larynx ?",a:"Le <strong>cartilage cricoïde</strong>. Il forme un anneau complet en contact avec la trachée (1er anneau trachéal via le ligament crico-trachéal).",type:"QR"},
+  {id:29,ch:'ch2',q:"Le cartilage cricoïde forme-t-il un anneau complet ou semi-circulaire ?",a:"<strong>Un anneau COMPLET</strong> (lame dorsale + arc ventral). Contrairement aux anneaux trachéaux qui sont semi-circulaires. C'est une différence importante à retenir.",type:"QR"},
+  {id:30,ch:'ch2',q:"Quelle est la différence entre l'épiglotte et le cartilage épiglottique ?",a:"L'<strong>épiglotte</strong> = cartilage épiglottique + muqueuse. Le <strong>cartilage épiglottique</strong> est uniquement la structure cartilagineuse qui constitue la base de l'épiglotte.",type:"QR"},
+  {id:31,ch:'ch2',q:"Où se trouve l'épiglotte au repos et que se passe-t-il lors de la déglutition ?",a:"Au repos : position <strong>rétrovélaire</strong> (derrière le palais mou). Lors de la déglutition : bascule vers l'arrière (<strong>position intralaryngée occlusive</strong>) qui recouvre partiellement l'entrée du larynx (aditus laryngis).",type:"QR"},
+  {id:32,ch:'ch2',q:"Chez quelle espèce la forme de l'apex de l'épiglotte est-il arrondi ?",a:"Chez le <strong>cheval</strong>. Le cheval a un apex arrondi. Les ruminants (bovin) ont un apex bilobé. Les carnivores et porc ont des processus cunéiformes.",type:"QR"},
+  {id:33,ch:'ch2',q:"Chez quelles espèces le cartilage interaryténoïdien (sésamoïde) est-il présent ?",a:"Uniquement chez le <strong>chien et le porc</strong>. Il est situé entre les deux cartilages aryténoïdes, au niveau de la commissure dorsale.",type:"QR"},
+  {id:34,ch:'ch2',q:"Qu'est-ce que l'aditus laryngis ?",a:"L'<strong>entrée de la cavité laryngée</strong>, délimitée par l'épiglotte, le repli ary-épiglottique et les cartilages aryténoïdes.",type:"QR"},
+  {id:35,ch:'ch2',q:"Quelles sont les 4 régions de la cavité laryngée ?",a:"<strong>1. Aditus laryngis</strong> (entrée) ; <strong>2. Vestibule</strong> (atrium laryngé, contient les ventricules latéraux) ; <strong>3. Glotte</strong> (plis vocaux) ; <strong>4. Cavité infraglottique</strong> (transition vers la trachée).",type:"QR"},
+  {id:36,ch:'ch2',q:"Qu'est-ce que le ventricule laryngé latéral et dans quelle pathologie intervient-il chez le cheval ?",a:"Poche muqueuse paire dans la paroi du larynx. Chez le cheval, il peut amplifier les turbulences et vibrations anormales lors du passage de l'air, contribuant au <strong>bruit du cornage</strong> (hémiplegia laryngée).",type:"QR"},
+  {id:37,ch:'ch2',q:"Chez quelles espèces les ventricules laryngés latéraux sont-ils présents ?",a:"Chez le <strong>chien, le porc et le cheval</strong>.",type:"QR"},
+  {id:38,ch:'ch2',q:"Quelle muqueuse tapisse le vestibule (région rostrale de la cavité laryngée) ?",a:"La <strong>muqueuse cutanée</strong>. La cavité infraglottique (région caudale) est tapissée de muqueuse respiratoire.",type:"QR"},
+  {id:39,ch:'ch2',q:"Qu'est-ce que le récessus laryngé médian impair ?",a:"Une <strong>dépression du plancher du vestibule derrière l'épiglotte</strong>.",type:"QR"},
+  {id:40,ch:'ch2',q:"Quelle est la différence entre pli vocal et pli vestibulaire ?",a:"<strong>Pli vocal</strong> (vraie corde vocale) : entre le processus vocal de l'aryténoïde et le cartilage thyroïde → produit le son. <strong>Pli vestibulaire</strong> (fausse corde vocale) : relie l'épiglotte/lame thyroïdienne au cartilage aryténoïde (ligament ary-épiglottique chez le cheval).",type:"QR"},
+  {id:41,ch:'ch2',q:"L'articulation crico-thyroïdienne : type, éléments reliés et fonction ?",a:"<strong>Deux articulations synoviales</strong>. Relie les cornes caudales du cartilage thyroïde à la lame du cricoïde. Permet la bascule du thyroïde sur le cricoïde → <strong>modifie la tension des cordes vocales</strong>. Membrane chez carnivores/lagomorphes, ligament (plus épais) chez ruminants/chevaux.",type:"QR"},
+  {id:42,ch:'ch2',q:"L'articulation cricoaryténoïdienne : quels mouvements permet-elle ?",a:"Elle permet des mouvements d'<strong>abduction/adduction et de rotation</strong> des aryténoïdes → essentiels pour ouvrir ou fermer la glotte (modulation du passage de l'air).",type:"QR"},
+  {id:43,ch:'ch2',q:"L'articulation thyro-épiglottique est-elle un vrai ligament ?",a:"<strong>Non.</strong> C'est une structure fibreuse élastique (pas un ligament au sens strict). Elle permet à l'épiglotte de revenir à sa position initiale après s'être abaissée lors de la déglutition.",type:"QR"},
+  {id:44,ch:'ch2',q:"Quelle est la différence entre un ligament et une articulation dans la nomenclature anatomique du larynx ?",a:"<strong>Ligament</strong> : de l'origine vers l'insertion. <strong>Articulation</strong> : du plus fixe au plus mobile.",type:"QR"},
+  {id:45,ch:'ch2',q:"Quel est l'unique muscle intrinsèque du larynx innervé par le nerf laryngé CRÂNIAL (et non récurrent) ?",a:"Le <strong>muscle crico-thyroïdien</strong>. Tous les autres muscles intrinsèques sont innervés par le nerf laryngé récurrent (caudal).",type:"QR"},
+  {id:46,ch:'ch2',q:"Quel est le rôle du muscle crico-thyroïdien ?",a:"Il permet de <strong>tendre les plis vocaux</strong>, ce qui produit des sons plus aigus.",type:"QR"},
+  {id:47,ch:'ch2',q:"Quel est le principal abducteur des plis vocaux ?",a:"Le <strong>muscle crico-aryténoïdien dorsal</strong> (CAD). C'est le principal dilatateur de la glotte, permettant un flux d'air plus important.",type:"QR"},
+  {id:48,ch:'ch2',q:"Que se passe-t-il lors d'une paralysie du muscle crico-aryténoïdien dorsal gauche chez le cheval ?",a:"Les cartilages aryténoïdes ne peuvent plus s'écarter normalement → <strong>cornage laryngé</strong> (bruit respiratoire anormal). La paralysie gauche est plus fréquente car le nerf récurrent gauche est plus long (passe autour de l'aorte). C'est une <strong>dégénérescence wallérienne</strong>.",type:"QR"},
+  {id:49,ch:'ch2',q:"Quel muscle permet de réduire la fente glottique en agissant latéralement ?",a:"Le <strong>muscle crico-aryténoïdien latéral</strong>.",type:"QR"},
+  {id:50,ch:'ch2',q:"Quel muscle permet l'adduction des deux cartilages aryténoïdes ?",a:"Le <strong>muscle aryténoïdien transverse</strong>.",type:"QR"},
+  {id:51,ch:'ch2',q:"Chez quelles espèces le muscle thyro-aryténoïdien est-il divisé en deux parties ?",a:"Chez le <strong>cheval et le chien</strong>. Il est divisé en <strong>muscle ventriculaire</strong> et <strong>muscle vocal</strong>, séparés par le ventricule laryngé.",type:"QR"},
+  {id:52,ch:'ch2',q:"Quels muscles extrinsèques assurent le déplacement rostro-dorsal du larynx pendant la déglutition ?",a:"Le <strong>muscle thyro-hyoïdien</strong> (cartilage thyroïde - os hyoïde) et le <strong>muscle hyo-épiglottique</strong> (os hyoïde - épiglotte).",type:"QR"},
+  {id:53,ch:'ch2',q:"Quels muscles permettent le retour du larynx à sa position initiale en fin de déglutition ?",a:"Le <strong>muscle cérato-hyoïdien</strong> (ceratohyal – cartilage thyroïde) et le <strong>muscle sternothyroïdien</strong> (sternum – appareil hyoïdien) → provoquent un mouvement caudal du larynx.",type:"QR"},
+  {id:54,ch:'ch2',q:"Lors de la fermeture de la glotte (phase 2 de la déglutition), quel muscle est INACTIF ?",a:"Les <strong>muscles crico-aryténoïdiens dorsaux</strong> (seuls abducteurs des plis vocaux) sont inactifs pendant la déglutition. Ils ouvrent la glotte → doivent donc être inactifs pour protéger les voies respiratoires.",type:"QR"},
+  {id:55,ch:'ch2',q:"Quel nerf innerve l'ensemble des muscles extrinsèques du larynx ?",a:"Les muscles extrinsèques du larynx sont innervés par des branches du <strong>nerf crânien X (nerf vague)</strong> et par d'autres nerfs cervicaux selon le muscle concerné.",type:"QR"},
+  {id:56,ch:'ch2',q:"Pourquoi l'hémiplegia laryngée GAUCHE est-elle plus fréquente chez le cheval ?",a:"Le nerf laryngé récurrent gauche est <strong>plus long et sinueux</strong> car il passe autour de l'aorte (le droit passe autour de l'artère costocervicale). Cette longueur le rend plus exposé aux lésions mécaniques → <strong>dégénérescence wallérienne</strong>.",type:"QR"},
+  {id:57,ch:'ch2',q:"Par où passe le nerf laryngé récurrent droit vs gauche ?",a:"<strong>Droit</strong> : passe autour de l'artère costocervicale. <strong>Gauche</strong> : passe autour de l'aorte (donc plus long et plus exposé).",type:"QR"},
+  {id:58,ch:'ch2',q:"Quelle artère assure la vascularisation principale du larynx ?",a:"L'<strong>artère thyroïde crâniale</strong> (branche laryngée), issue de l'artère carotide commune.",type:"QR"},
+  {id:59,ch:'ch2',q:"Expliquer le mécanisme du ronronnement chez le chat.",a:"Les <strong>muscles thyro-aryténoïdiens</strong> tendent les plis vocaux et se contractent rapidement (son grave). <strong>Contraction/décontraction rhythmique rapide</strong> des crico-aryténoïdiens latéraux (glotte partiellement fermée) et dorsaux (ouverture glottique). Le diaphragme génère des pressions respiratoires régulières. Les vibrations se produisent à l'<strong>inspiration ET à l'expiration</strong>.",type:"QR"},
+  {id:60,ch:'ch2',q:"Qu'est-ce que le débourrement vocal ('debarking') et quel est son statut légal en France ?",a:"Intervention chirurgicale retirant partiellement ou totalement les plis vocaux du chien pour réduire les aboiements. <strong>Interdit en France</strong>. Autorisé aux USA et Canada. Constitue une atteinte au bien-être animal (douleurs, complications respiratoires).",type:"QR"},
+  {id:61,ch:'ch2',q:"Quel est l'organe phonatoire des oiseaux et en quoi diffère-t-il du larynx des mammifères ?",a:"Le <strong>syrinx</strong> – une modification de la trachée (à la jonction trachéo-bronchique). Son mécanisme de phonation est très différent de celui du larynx des mammifères.",type:"QR"},
+  {id:62,ch:'ch2',q:"VRAI ou FAUX : Le cartilage cricoïde est un anneau incomplet comme les anneaux trachéaux.",a:"<strong>FAUX.</strong> Le cartilage cricoïde forme un <strong>anneau COMPLET</strong> (lame dorsale + arc ventral). Les anneaux trachéaux, eux, sont semi-circulaires (incomplets en dorsal).",type:"VF"},
+  {id:63,ch:'ch2',q:"Compléter : Lors de la déglutition, le larynx se déplace en position ___.",a:"<strong>Dorso-rostrale</strong> (dorsalement et rostralement, se rapprochant de la base de la langue).",type:"COMP"},
+  {id:64,ch:'ch2',q:"Où passe la branche interne du nerf laryngé crânial pour pénétrer dans le larynx ?",a:"Elle passe au-dessus de l'<strong>incisure thyroïdienne</strong> pour pénétrer dans le larynx et innerver la muqueuse laryngée.",type:"QR"},
+  {id:65,ch:'ch2',q:"Quelle est la différence de position du larynx entre les carnivores et les ruminants/chevaux ?",a:"<strong>Carnivores et porc</strong> : plus crânial et superficiel, sous le cou → facilement accessible, plus exposé. <strong>Ruminants, chevaux, rongeurs, lagomorphes</strong> : dans la gorge, relativement en profondeur, parfois protégé par la mandibule.",type:"QR"},
+  {id:66,ch:'ch2',q:"Chez quelle espèce le ligament crico-thyroïdien est-il utilisé comme voie d'accès chirurgical à la glotte ?",a:"Chez le <strong>cheval</strong>. Ce ligament ferme l'incisure thyroïdienne et est souvent incisé pour accéder chirurgicalement à la glotte.",type:"QR"},
+  {id:67,ch:'ch2',q:"Quelle articulation du larynx permet de modifier la tension des cordes vocales ?",a:"L'<strong>articulation crico-thyroïdienne</strong> : la bascule du cartilage thyroïde sur le cricoïde modifie l'espacement entre le processus vocal et le thyroïde, changeant la tension des plis vocaux.",type:"QR"},
+  {id:68,ch:'ch2',q:"À quelle vertèbre/structure est rattaché l'os hyoïde par la membrane thyro-hyoïdienne ?",a:"La <strong>membrane thyro-hyoïdienne</strong> stabilise le cartilage thyroïde et l'os thyrohyoïde. Le ligament hyo-épiglottique relie l'os basihyoïde au cartilage épiglottique pour le retour élastique de l'épiglotte.",type:"QR"},
+  {id:69,ch:'ch2',q:"Combien de déglutitions un animal effectue-t-il par jour en moyenne ?",a:"Entre <strong>500 et 2 000 déglutitions par jour</strong>.",type:"QR"},
+  {id:70,ch:'ch2',q:"Décrire les 3 phases musculaires de la déglutition.",a:"<strong>Phase 1</strong> : thyro-hyoïdiens + hyo-épiglottiques → larynx en position dorso-rostrale + fermeture de l'épiglotte. <strong>Phase 2</strong> : muscles crico-aryténoïdiens latéraux + thyro-aryténoïdiens + aryténoïdiens transverses → fermeture active de la glotte (muscles crico-aryténoïdiens dorsaux INACTIFS). <strong>Phase 3</strong> : cérato-hyoïdiens + sternothyroïdiens → retour en position de repos.",type:"QR"},
+
+  // ===== CHAPITRE III – TRACHÉE & POUMONS =====
+  {id:71,ch:'ch3',q:"Définir la trachée et ses fonctions principales.",a:"Tube aérien flexible et ouvert, soutenu par des anneaux cartilagineux, reliant le larynx aux bronches principales. Achemine l'air vers les poumons. Le mot grec <em>Trachos</em> signifie <strong>'Âpre/Rugueux'</strong> (en référence aux anneaux).",type:"QR"},
+  {id:72,ch:'ch3',q:"Pourquoi le diamètre trachéal est-il plus grand à l'EXPIRATION qu'à l'inspiration ?",a:"À l'expiration, la <strong>pression intrathoracique est positive</strong> → les parois de la trachée sont repoussées vers l'extérieur → diamètre plus grand. À l'inspiration, la pression est négative → tendance à la compression.",type:"QR"},
+  {id:73,ch:'ch3',q:"Pourquoi un animal mort a-t-il une trachée de plus grand diamètre ?",a:"En raison du <strong>relâchement musculaire</strong> post-mortem : le muscle trachéal n'exerce plus de tonus → la paroi dorsale s'affaisse légèrement et le diamètre augmente.",type:"QR"},
+  {id:74,ch:'ch3',q:"La trachée du cheval : longueur et nombre d'anneaux ?",a:"<strong>≈ 75 cm</strong> de longueur et <strong>≈ 52 anneaux</strong> plus des plaques cartilagineuses supplémentaires.",type:"QR"},
+  {id:75,ch:'ch3',q:"Quelle espèce possède le plus d'anneaux trachéaux parmi les animaux domestiques courants ?",a:"Le <strong>cheval</strong> avec ≈ 52 anneaux (+ plaques supplémentaires). La girafe (non domestique) en a plus de 200 pour ses ≈ 200 cm de trachée.",type:"QR"},
+  {id:76,ch:'ch3',q:"Quelle est la particularité du muscle trachéal chez le chien par rapport aux autres espèces ?",a:"Chez le chien, le muscle trachéal est situé à l'<strong>EXTÉRIEUR des anneaux cartilagineux</strong> (et non entre les bords des anneaux comme chez les autres espèces). Cela fragilise la face dorsale.",type:"QR"},
+  {id:77,ch:'ch3',q:"Expliquer le mécanisme du collapsus trachéal chez le chien.",a:"La pression exercée par l'œsophage lors de la déglutition peut comprimer la trachée car le muscle trachéal (situé à l'extérieur des anneaux chez le chien) ne soutient pas suffisamment la paroi dorsale. Prédisposition : <strong>âge, surpoids, petites races</strong>.",type:"QR"},
+  {id:78,ch:'ch3',q:"Décrire les 4 couches histologiques de la trachée de l'extérieur vers l'intérieur.",a:"<strong>1. Tunique adventive/séreuse</strong> (plèvre en thoracique) ; <strong>2. Tunique membro-cartilagineuse</strong> (anneaux hyalins + membrane fibro-élastique + muscle trachéal) ; <strong>3. Sous-muqueuse</strong> ; <strong>4. Muqueuse respiratoire</strong> (épithélium pseudostratifié cilié + cellules caliciformes).",type:"QR"},
+  {id:79,ch:'ch3',q:"Quels sont les 2 types cellulaires principaux de la muqueuse respiratoire trachéale et leurs rôles ?",a:"<strong>Cellules caliciformes</strong> (organisées en glandes séro-muqueuses) : produisent du mucus → humidifient l'air inspiré. <strong>Cellules ciliées</strong> : transport mucociliaire → déplacent le mucus vers la gorge pour évacuer les impuretés.",type:"QR"},
+  {id:80,ch:'ch3',q:"Qu'est-ce que la carène (carina) trachéale ?",a:"La <strong>carène</strong> est la bifurcation terminale de la trachée, se divisant en deux bronches principales. Elle est située juste au-dessus de la division du tronc pulmonaire et caudalement à l'arc aortique.",type:"QR"},
+  {id:81,ch:'ch3',q:"Quel est le trajet de la trachée depuis le larynx jusqu'aux poumons (4 étapes) ?",a:"<strong>1. Région cervicale</strong> : axe droit, ventrale par rapport à l'œsophage. <strong>2. Entrée du thorax</strong> : médiastin dorsal, légère courbure dorsale. <strong>3. Médiastin moyen</strong> : dorsale par rapport au cœur, fixée par tissu conjonctif. <strong>4. Carène</strong> : bifurcation en deux bronches principales.",type:"QR"},
+  {id:82,ch:'ch3',q:"À quel niveau l'œsophage se décale-t-il par rapport à la trachée ?",a:"L'œsophage se décale à <strong>gauche</strong> à l'entrée du thorax.",type:"QR"},
+  {id:83,ch:'ch3',q:"Par quoi est innervée la trachée ?",a:"Par les <strong>nerfs laryngés récurrents</strong>.",type:"QR"},
+  {id:84,ch:'ch3',q:"Quelle est la différence de vascularisation de la trachée entre le chien, le cheval et le bovin ?",a:"<strong>Chien</strong> : artères thyroïdiennes crâniales, bronchiques, parfois œsophagiennes. <strong>Cheval</strong> : rameaux trachéaux issus de l'artère thyroïdienne. <strong>Bovin</strong> : artères bronchiques.",type:"QR"},
+  {id:85,ch:'ch3',q:"Définir l'hématose.",a:"Processus d'<strong>échanges gazeux</strong> (O₂/CO₂) qui se produit entre l'air alvéolaire et le sang dans les poumons.",type:"QR"},
+  {id:86,ch:'ch3',q:"Qu'est-ce que la plèvre ? Décrire ses deux feuillets.",a:"Membrane séreuse à double feuillet entourant les poumons. <strong>Plèvre pariétale</strong> : tapisse la paroi interne de la cage thoracique (épaisse, sensible à la douleur). <strong>Plèvre viscérale</strong> : recouvre directement la surface du poumon (fine et insensible).",type:"QR"},
+  {id:87,ch:'ch3',q:"Qu'est-ce que le médiastin ?",a:"Zone anatomique située au <strong>centre du thorax, entre les deux poumons</strong>. Formé par les deux feuillets de la plèvre pariétale. Contient le cœur, la trachée, l'œsophage, les vaisseaux et nerfs.",type:"QR"},
+  {id:88,ch:'ch3',q:"Quelles structures attachent chaque poumon au médiastin ?",a:"<strong>La racine du poumon</strong> : ensemble de structures (bronche, vaisseaux, nerfs) pénétrant par le hile. <strong>Le ligament pulmonaire</strong> : repli de la plèvre reliant le poumon aux structures centrales du thorax (plus développé chez le chien).",type:"QR"},
+  {id:89,ch:'ch3',q:"Quelle est la différence entre hile et racine du poumon ?",a:"<strong>Hile</strong> : zone d'entrée et de sortie des structures sur la surface du poumon (zone anatomique). <strong>Racine</strong> : l'ensemble des structures (bronche, vaisseaux, nerfs) qui passent par le hile.",type:"QR"},
+  {id:90,ch:'ch3',q:"Quelle est la couleur normale d'un poumon sain ?",a:"<strong>Rose à rouge vif</strong> selon les espèces et la quantité de sang dans les vaisseaux.",type:"QR"},
+  {id:91,ch:'ch3',q:"Comment reconnaît-on en nécropsie qu'un nouveau-né n'a jamais respiré ?",a:"Le poumon est de couleur <strong>rouge vif / foncé</strong> (poumon fœtal non ventilé) et sa densité est > 1 (coule dans l'eau) car il ne contient pas d'air.",type:"QR"},
+  {id:92,ch:'ch3',q:"Qu'est-ce que l'anthracose pulmonaire ?",a:"Dépôt de <strong>carbone</strong> dans les poumons, se manifestant par des taches noires. Se voit surtout chez des animaux exposés à la fumée ou aux particules carbonées.",type:"QR"},
+  {id:93,ch:'ch3',q:"Qu'est-ce que la docimasie pulmonaire et à quoi sert-elle ?",a:"Test de <strong>flottaison pulmonaire</strong> : poumons normaux (densité ≈ 0,5) flottent dans l'eau ; poumons d'un animal noyé (densité > 1) coulent. Permet de vérifier si un <strong>cétacé s'est noyé</strong>.",type:"QR"},
+  {id:94,ch:'ch3',q:"Qu'est-ce que l'hypostase pulmonaire ?",a:"Après la mort, le sang s'accumule dans les <strong>zones déclives</strong> (zones gravitationnellement basses) des poumons par effet de gravité → coloration rouge/violacée localisée.",type:"QR"},
+  {id:95,ch:'ch3',q:"Décrire les 3 faces du poumon.",a:"<strong>Face costale</strong> : en contact avec la face interne des côtes (empreinte costale). <strong>Face médiale</strong> : partie vertébrale (appuyée sur les vertèbres) + partie médiastinale (moulée par les organes : empreintes aortique, œsophagienne, cardiaque). <strong>Face diaphragmatique</strong> : en contact avec le diaphragme, lisse et concave.",type:"QR"},
+  {id:96,ch:'ch3',q:"Décrire les 2 bords du poumon.",a:"<strong>Bord dorsal</strong> (épais) : long, épais et convexe. <strong>Bord mince</strong> (tranchant) : court et fin, subdivisé en bord ventral et bord basal diaphragmatique (caudal).",type:"QR"},
+  {id:97,ch:'ch3',q:"Pourquoi l'incisure cardiaque est-elle plus marquée chez les ruminants et les équidés ?",a:"Car le cœur est en position plus <strong>profonde dans le thorax</strong> chez ces espèces → creuse davantage le poumon. Chez les carnivores, l'incisure est moins marquée → accès chirurgical plus simple.",type:"QR"},
+  {id:98,ch:'ch3',q:"Qu'est-ce qu'un hile accessoire ? Chez quelles espèces ?",a:"Un second hile présent dans le cas des <strong>ruminants et des porcs</strong> pour alimenter le lobe crânial droit via la bronche trachéale accessoire (qui naît directement de la trachée).",type:"QR"},
+  {id:99,ch:'ch3',q:"Définir les lobes pulmonaires et les scissures interlobaires.",a:"Les <strong>lobes</strong> sont des subdivisions du poumon délimitées par des <strong>scissures interlobaires</strong>, contenant leurs propres bronches, vaisseaux sanguins et segments pulmonaires. La profondeur des scissures varie selon les espèces.",type:"QR"},
+  {id:100,ch:'ch3',q:"Quelle est la lobation du poumon droit du cheval ?",a:"<strong>3 lobes</strong> : lobe crânial, lobe accessoire, lobe caudal. Pas de lobe moyen chez le cheval.",type:"QR"},
+  {id:101,ch:'ch3',q:"Combien de lobes possède le poumon gauche du cheval ?",a:"<strong>2 lobes</strong> : lobe crânial et lobe caudal.",type:"QR"},
+  {id:102,ch:'ch3',q:"Quelle est la particularité anatomique de la lobation pulmonaire des rongeurs ?",a:"Les rongeurs ne possèdent qu'<strong>un seul lobe gauche</strong> (pas de subdivision). Le poumon droit comporte 4 lobes. Les poumons sont fortement dissymétriques.",type:"QR"},
+  {id:103,ch:'ch3',q:"Combien de lobes possèdent les poumons gauche et droit des lagomorphes (lapins) ?",a:"<strong>Gauche : 2 lobes</strong> (crânial + caudal). <strong>Droit : 4 lobes</strong> (crânial, moyen, caudal, accessoire).",type:"QR"},
+  {id:104,ch:'ch3',q:"Quel est le lien entre lobation pulmonaire et flexibilité de la colonne vertébrale ?",a:"Les scissures interlobaires permettent des <strong>changements de volume pulmonaire</strong> lors des mouvements de la colonne vertébrale. Les carnivores (très flexibles) ont des lobes très mobiles avec des scissures très profondes.",type:"QR"},
+  {id:105,ch:'ch3',q:"Quels termes désignent les deux parties du lobe crânial gauche chez les carnivores et ruminants ?",a:"<strong>Culmen</strong> (partie crâniale) et <strong>lingula</strong> (partie caudale).",type:"QR"},
+  {id:106,ch:'ch3',q:"Pourquoi le lobe crânial droit est-il le siège de lésions respiratoires précoces chez les ruminants et les porcs ?",a:"Car la bronche trachéale accessoire (qui alimente ce lobe) nait directement de la trachée → le lobe crânial droit est plus exposé aux agents inhalés (virus, bactéries, particules). Le hile accessoire se situe plus crânialement.",type:"QR"},
+  {id:107,ch:'ch3',q:"Décrire l'arbre bronchique du niveau 1 au niveau 7 avec les diamètres.",a:"1. Trachée ; 2. Bronches primaires (≈ 10 mm) ; 3. Bronches lobaires/secondaires (≈ 5 mm) ; 4. Bronches segmentaires/tertiaires (≈ 2 mm) ; 5. Bronchioles terminales (≈ 0,5 mm) ; 6. Bronchioles respiratoires (≈ 0,5 mm) → conduits alvéolaires (≈ 0,4 mm) ; 7. Alvéoles (≈ 0,2-0,3 mm).",type:"QR"},
+  {id:108,ch:'ch3',q:"Quelle est la zone conductrice vs la zone respiratoire de l'arbre bronchique ?",a:"<strong>Zone conductrice</strong> : trachée → bronchioles terminales (pas d'échanges gazeux). <strong>Zone respiratoire (parenchyme)</strong> : bronchioles respiratoires → conduits alvéolaires → alvéoles (échanges gazeux).",type:"QR"},
+  {id:109,ch:'ch3',q:"À partir de quel niveau le cartilage disparaît-il de l'arbre bronchique ?",a:"Le cartilage disparaît progressivement en descendant l'arbre bronchique pour être <strong>totalement absent dans les bronchioles</strong>. Dans les bronches, il est sous forme de plaques discontinues.",type:"QR"},
+  {id:110,ch:'ch3',q:"Quel est le rôle du muscle bronchique lisse et comment est-il contrôlé ?",a:"Il module le <strong>diamètre des bronches</strong> (bronchodilatation/bronchoconstriction). Contrôlé par le SNA : <strong>sympathique</strong> → bronchodilatation ; <strong>parasympathique (nerf vague)</strong> → bronchoconstriction.",type:"QR"},
+  {id:111,ch:'ch3',q:"Quelle est la particularité bronchique des mammifères marins (dauphins, phoques) ?",a:"Les bronches des mammifères marins <strong>conservent des anneaux cartilagineux COMPLETS jusqu'à leur extrémité</strong> (adaptation à la plongée sous-marine).",type:"QR"},
+  {id:112,ch:'ch3',q:"Comment la bronche irrigant le lobe accessoire est-elle classifiée ?",a:"Elle provient de la bronche lobaire caudale sous forme d'une bronche segmentaire médiale, mais elle est <strong>considérée comme lobaire</strong> car elle dessert un lobe indépendant.",type:"QR"},
+  {id:113,ch:'ch3',q:"Qu'est-ce qu'un segment broncho-pulmonaire ?",a:"Unité fonctionnelle autonome alimentée par une bronche segmentaire (tertiaire). Chaque segment possède sa propre vascularisation → peut être réséqué séparément en cas de lésion localisée.",type:"QR"},
+  {id:114,ch:'ch3',q:"Définir les acini pulmonaires et les alvéoles.",a:"<strong>Acinus pulmonaire</strong> : unité respiratoire distale composée de bronchioles respiratoires + conduits alvéolaires + sacs alvéolaires + alvéoles. <strong>Alvéoles</strong> : les plus petites unités fonctionnelles (≈ 0,2-0,3 mm), siège de l'hématose.",type:"QR"},
+  {id:115,ch:'ch3',q:"Quels sont les 2 types de tissu conjonctif structurant les poumons (charpente conjonctivo-élastique) ?",a:"<strong>Conjonctif axial</strong> : accompagne les bronches et vaisseaux depuis le hile jusqu'aux lobules, forme les cloisons interlobulaires. <strong>Conjonctif périphérique</strong> : forme les cloisons séparant les grands segments anatomiques à l'intérieur des lobes.",type:"QR"},
+  {id:116,ch:'ch3',q:"Chez quelles espèces les lobules pulmonaires sont-ils visibles à l'œil nu et forment un quadrillage ?",a:"Chez les <strong>ruminants et les porcs</strong>. Ce quadrillage conjonctif abondant délimite nettement les lobules et limite la propagation des infections entre lobes.",type:"QR"},
+  {id:117,ch:'ch3',q:"Décrire les 4 subdivisions de la plèvre pariétale.",a:"<strong>Plèvre costale</strong> (face interne des côtes) ; <strong>Plèvre diaphragmatique</strong> (dessus du diaphragme) ; <strong>Plèvre médiastinale</strong> (faces du médiastin) ; <strong>Plèvre péricardique</strong> (autour du péricarde).",type:"QR"},
+  {id:118,ch:'ch3',q:"Qu'est-ce que la cavité pleurale et quel est son rôle ?",a:"Espace situé entre les deux plèvres, contenant un mince film de liquide et une <strong>pression inférieure à la pression atmosphérique</strong>. Permet aux poumons de glisser sans frottement et de suivre passivement les mouvements de la cage thoracique lors de la respiration.",type:"QR"},
+  {id:119,ch:'ch3',q:"Qu'est-ce que le récessus costo-diaphragmatique et pourquoi est-il important cliniquement ?",a:"Pli formé par la plèvre <strong>entre les côtes et le diaphragme</strong>. Le plus important cliniquement car c'est la zone la plus déclive de la cavité thoracique → liquides pathologiques s'y accumulent (épanchement) → permet des <strong>ponctions pleurales sécurisées</strong>.",type:"QR"},
+  {id:120,ch:'ch3',q:"Qu'est-ce que la coupole pleurale et est-ce un récessus pleural ?",a:"Zone étroite formée par la plèvre au-dessus de l'apex pulmonaire (plus développée à droite). <strong>Ce n'est PAS un récessus pleural</strong>, mais une extension crâniale de la cavité pleurale.",type:"QR"},
+  {id:121,ch:'ch3',q:"Pourquoi un pneumothorax chez le chien peut-il être bilatéral alors que chez le bovin ce n'est pas le cas ?",a:"Chez le <strong>chien</strong>, le médiastin est perméable → l'air peut passer d'un côté à l'autre → risque de pneumothorax bilatéral. Chez les <strong>bovins</strong>, le médiastin est épais et imperméable → la propagation est empêchée.",type:"QR"},
+  {id:122,ch:'ch3',q:"Décrire les 4 parties musculaires du diaphragme.",a:"<strong>Partie costale</strong> : face interne des côtes (grande portion latérale) ; <strong>Partie sternale</strong> : face dorsale du sternum (petite) ; <strong>Partie lombaire (piliers)</strong> : vertèbres lombaires, portion droite plus développée ; <strong>Centre tendineux</strong> : tissu conjonctif dense, point d'insertion des parties musculaires.",type:"QR"},
+  {id:123,ch:'ch3',q:"Quels sont les 3 orifices (hiatus) du diaphragme et les structures qui y passent ?",a:"<strong>Hiatus aortique</strong> : aorte thoracique. <strong>Hiatus œsophagien</strong> : œsophage. <strong>Foramen de la veine cave caudale</strong> : veine cave caudale.",type:"QR"},
+  {id:124,ch:'ch3',q:"Comment le diaphragme permet-il l'inspiration ?",a:"Sa <strong>contraction</strong> l'aplatit vers le bas → augmente le volume de la cavité thoracique → crée une pression négative → air entre dans les poumons.",type:"QR"},
+  {id:125,ch:'ch3',q:"Qu'est-ce que l'arc lombo-costal du diaphragme ?",a:"Zone de transition moins dense du diaphragme où <strong>plèvre et péritoine se superposent</strong> → peut permettre la propagation d'infections entre le thorax et l'abdomen.",type:"QR"},
+  {id:126,ch:'ch3',q:"Expliquer le mécanisme du hoquet.",a:"L'irritation du <strong>nerf phrénique</strong> provoque des contractions involontaires du diaphragme → fermeture réflexe de la glotte via les <strong>nerfs laryngés récurrents</strong> → production du bruit caractéristique (claquement).",type:"QR"},
+  {id:127,ch:'ch3',q:"Décrire la double vascularisation du poumon.",a:"<strong>Circulation fonctionnelle (A)</strong> : artères/veines pulmonaires → sang désoxygéné du cœur droit → oxygénation dans les poumons → retour au cœur gauche. <strong>Circulation nourricière (B)</strong> : artères/veines bronchiques → apportent O₂ et nutriments aux tissus pulmonaires eux-mêmes. Les deux s'anastomosent.",type:"QR"},
+  {id:128,ch:'ch3',q:"Quel nerf contrôle la contraction du diaphragme pour l'inspiration ?",a:"Le <strong>nerf phrénique (nerf diaphragmatique)</strong>. Il est partiellement volontaire et assure également la sensibilité de certaines parties du thorax (plèvre pariétale).",type:"QR"},
+  {id:129,ch:'ch3',q:"Quel est l'effet du système sympathique sur les bronches ? Et du parasympathique ?",a:"<strong>Sympathique</strong> → bronchodilatation + vasoconstriction → diminue la résistance → augmente les échanges gazeux. <strong>Parasympathique (nerf vague)</strong> → bronchoconstriction → augmente la résistance → diminue les échanges gazeux.",type:"QR"},
+  {id:130,ch:'ch3',q:"Quelle est la plèvre fixée à la paroi thoracique via le fascia endothoracique ?",a:"La <strong>plèvre pariétale</strong>. Elle est épaisse et sensible à la douleur, contrairement à la plèvre viscérale.",type:"QR"},
+  {id:131,ch:'ch3',q:"Citer les 3 principales pathologies pulmonaires mentionnées dans le cours.",a:"<strong>1. Inflammation / bronchite inflammatoire</strong> (agents irritants physiques/chimiques/biologiques). <strong>2. Pathologies virales/bactériennes</strong> (BRSV, OPA, Bordetella bronchiseptica 'toux du chenil'). <strong>3. Tumeurs</strong> (bronchocarcinomes, rares chez les animaux domestiques).",type:"QR"},
+  {id:132,ch:'ch3',q:"Qu'est-ce que le BRSV et qui affecte-t-il ?",a:"Le <strong>virus respiratoire syncytial bovin</strong> (Bovine Respiratory Syncytial Virus) infecte les voies respiratoires inférieures des <strong>veaux</strong> → bronchiolites et pneumonies sévères.",type:"QR"},
+  {id:133,ch:'ch3',q:"Qu'est-ce que l'OPA (adénomatose pulmonaire ovine) ?",a:"Maladie respiratoire <strong>contagieuse et incurable</strong> des ovins causée par un virus (Jaagsiekte sheep retrovirus). Provoque une prolifération des cellules épithéliales alvéolaires.",type:"QR"},
+  {id:134,ch:'ch3',q:"Qu'est-ce que la 'toux du chenil' et quel agent en est responsable ?",a:"Syndrome respiratoire contagieux du chien, principalement causé par <strong>Bordetella bronchiseptica</strong> et des virus du complexe viral. Touche principalement les voies respiratoires supérieures.",type:"QR"},
+  {id:135,ch:'ch3',q:"Quel est le champ pulmonaire du cheval en termes de côtes ?",a:"<strong>7ème côte</strong> (crânial) → <strong>17ème côte</strong> (dorsal) → <strong>13ème côte</strong> (caudal). Le champ pulmonaire du cheval est le plus large de toutes les espèces domestiques.",type:"QR"},
+  {id:136,ch:'ch3',q:"Pourquoi l'auscultation pulmonaire est-elle complexe chez le bovin ?",a:"À cause de l'<strong>épaisseur de la paroi thoracique</strong> et du <strong>bruit ambiant</strong> en élevage.",type:"QR"},
+  {id:137,ch:'ch3',q:"VRAI ou FAUX : Les anneaux trachéaux forment un cercle complet.",a:"<strong>FAUX.</strong> Les anneaux trachéaux forment une <strong>structure semi-circulaire</strong> (incomplète en dorsal). C'est le cartilage CRICOÏDE qui forme un anneau complet.",type:"VF"},
+  {id:138,ch:'ch3',q:"Compléter : La trachée se termine par la ___, bifurquant en deux bronches principales.",a:"<strong>Carène (ou carina)</strong>.",type:"COMP"},
+  {id:139,ch:'ch3',q:"Quel est l'effet de l'asthme équin (emphysème) sur les muscles bronchiques ?",a:"Un allergène déclenche une <strong>bronchoconstriction</strong> des muscles bronchiques lisses → difficultés respiratoires sévères.",type:"QR"},
+  {id:140,ch:'ch3',q:"Qu'est-ce que les sacs alvéolaires et dans quelle zone les trouve-t-on ?",a:"Regroupements d'<strong>alvéoles</strong> à l'extrémité des conduits alvéolaires. Situés dans la <strong>zone respiratoire</strong> (parenchyme pulmonaire).",type:"QR"},
+
+  // ===== QUESTIONS TRANSVERSALES & DE SYNTHÈSE =====
+  {id:141,ch:'ch2',q:"COMPARAISON : Quel cartilage laryngé est pair chez toutes les espèces ?",a:"Uniquement les <strong>cartilages aryténoïdes</strong> sont pairs dans toutes les espèces. Tous les autres (épiglottique, thyroïde, cricoïde) sont impairs.",type:"COMP"},
+  {id:142,ch:'ch2',q:"PIÈGE : Un étudiant dit que le cartilage interaryténoïdien est présent chez toutes les espèces. Est-ce correct ?",a:"<strong>Non.</strong> Le cartilage interaryténoïdien (sésamoïde) n'est présent que chez le <strong>chien et le porc</strong>.",type:"QR"},
+  {id:143,ch:'ch3',q:"PIÈGE : Le poumon gauche des ruminants possède-t-il un lobe moyen ?",a:"<strong>Non.</strong> Chez les ruminants, le poumon gauche ne possède que 2 lobes (crânial [culmen + lingula] et caudal). Le lobe moyen n'existe qu'au niveau du <strong>poumon droit</strong> (et de façon subdivisée).",type:"QR"},
+  {id:144,ch:'ch2',q:"PIÈGE : La branche interne du nerf laryngé crânial innerve les muscles du larynx. Vrai ou faux ?",a:"<strong>FAUX.</strong> La branche INTERNE innerve la <strong>muqueuse laryngée</strong>. C'est la <strong>branche EXTERNE</strong> qui innerve les muscles (constricteurs du pharynx et crico-thyroïdiens).",type:"VF"},
+  {id:145,ch:'ch3',q:"VOCABULAIRE : Différence entre lobation, lobe et lobule pulmonaire.",a:"<strong>Lobation</strong> : nombre, taille et forme des lobes. <strong>Lobe</strong> : subdivision macroscopique délimitée par des scissures interlobaires. <strong>Lobule</strong> : plus petite unité fonctionnelle visible, délimitée par des cloisons conjonctives (très visible chez ruminants/porc).",type:"QR"},
+  {id:146,ch:'ch2',q:"MÉCANISME : Expliquer comment la tension des cordes vocales modifie le son produit.",a:"Le <strong>muscle crico-thyroïdien</strong> tend les plis vocaux (sons aigus) en faisant basculer le cartilage thyroïde sur le cricoïde (articulation crico-thyroïdienne). À l'inverse, les muscles thyro-aryténoïdiens et aryténoïdiens modulent la tension.",type:"QR"},
+  {id:147,ch:'ch3',q:"IDENTIFICATION : Quelle structure forme la frontière entre la zone conductrice et la zone respiratoire ?",a:"La <strong>bronchiole terminale</strong> (dernière structure de la zone conductrice). À partir des bronchioles respiratoires commence la zone respiratoire (échanges gazeux possibles).",type:"QR"},
+  {id:148,ch:'ch2',q:"Quel est le seul cartilage laryngé qui peut présenter des processus cunéiformes (comme espèce-dépendant) ?",a:"Le <strong>cartilage épiglottique</strong> : apex bilobé avec processus cunéiformes chez les ruminants, carnivores et porc. Ces processus cunéiformes sont les homologues évolutifs des cartilages cunéiformes accessoires.",type:"QR"},
+  {id:149,ch:'ch3',q:"CHIFFRE : Quel diamètre approximatif ont les alvéoles pulmonaires ?",a:"<strong>≈ 0,2 à 0,3 mm</strong> de diamètre.",type:"QR"},
+  {id:150,ch:'ch1',q:"ESPÈCES : Quel animal domestique possède un rhinarium (plan nasal) sous forme de groin rigide utilisé pour fouir ?",a:"Le <strong>porc</strong>. Ce groin cartilagineux rigide est une adaptation comportementale pour fouiller la terre.",type:"QR"},
+
+  // EXTRA CARDS 151-180
+  {id:151,ch:'ch2',q:"Quels ligaments relient le cartilage épiglottique aux structures adjacentes ?",a:"<strong>Ligament hyo-épiglottique</strong> (basihyoïde ↔ cartilage épiglottique) ; <strong>Ligament glosso-épiglottique</strong> (base de la langue ↔ épiglotte) ; <strong>Ligament thyro-épiglottique</strong> (cartilage thyroïde ↔ épiglotte).",type:"QR"},
+  {id:152,ch:'ch2',q:"Que signifie le terme 'position rétrovélaire' de l'épiglotte ?",a:"Position de l'épiglotte <strong>au repos</strong> : derrière le palais mou (voile du palais). Elle se trouve ainsi dans le rhinopharynx, permettant un passage nasal direct vers les voies respiratoires.",type:"QR"},
+  {id:153,ch:'ch3',q:"Comment les bronches segmentaires se disposent-elles autour de la bronche lobaire ?",a:"Dans <strong>4 directions</strong> : ventrale (+), dorsale (+), médiale (-), latérale (-). Chaque direction alimente un segment broncho-pulmonaire autonome.",type:"QR"},
+  {id:154,ch:'ch3',q:"Pourquoi la charpente conjonctivo-élastique des poumons limite-t-elle la propagation des infections ?",a:"Les cloisons conjonctives (interlobulaires) isolent les lobules entre eux → empêchent la diffusion rapide des agents pathogènes d'un lobule/lobe à l'autre. Particulièrement efficace chez les ruminants et les porcs.",type:"QR"},
+  {id:155,ch:'ch2',q:"VRAI ou FAUX : Le cartilage cunéiforme est présent chez toutes les espèces sous forme d'un cartilage isolé.",a:"<strong>FAUX.</strong> Le cartilage cunéiforme est fusionné aux aryténoïdes chez les carnivores, porc et lagomorphes. Il est l'<strong>homologue</strong> des processus cunéiformes du cartilage épiglottique chez le cheval. Ce n'est que chez le cheval qu'il peut exister parfois comme cartilage isolé dans le repli ary-épiepiglottique.",type:"VF"},
+  {id:156,ch:'ch3',q:"Quel est le champ pulmonaire du chien (limites en côtes) ?",a:"Crânial : <strong>6ème côte</strong> (parfois 7ème), dorsal : <strong>12ème côte</strong> (parfois 11ème), caudal : <strong>9ème côte</strong>.",type:"QR"},
+  {id:157,ch:'ch2',q:"Quel est le rôle de la crête arquée du cartilage aryténoïde ?",a:"La crête arquée est une <strong>saillie dorsale</strong> du cartilage aryténoïde. Elle sert de repère anatomique et participe à la forme générale du cartilage, visible en vue médiale.",type:"QR"},
+  {id:158,ch:'ch3',q:"COMPARAISON : La plèvre viscérale est-elle sensible à la douleur ?",a:"<strong>Non.</strong> La plèvre viscérale est <strong>fine et insensible</strong>. C'est la plèvre PARIÉTALE qui est épaisse et sensible à la douleur (innervée par le nerf phrénique et les nerfs intercostaux).",type:"COMP"},
+  {id:159,ch:'ch1',q:"Quelle est la fonction du nasopharynx en dehors de la respiration ?",a:"Le nasopharynx communique avec les <strong>trompes auditives (d'Eustache)</strong> pour l'équilibre de pression dans l'oreille moyenne. Il peut contenir des <strong>amygdales</strong> qui jouent un rôle immunitaire.",type:"QR"},
+  {id:160,ch:'ch3',q:"Qu'est-ce que le ligament pulmonaire et comment diffère-t-il selon les espèces ?",a:"Repli de la plèvre reliant le poumon aux structures centrales du thorax. Il est <strong>plus développé chez le chien</strong> que dans les autres espèces.",type:"QR"},
+  {id:161,ch:'ch2',q:"PIÈGE : Quel muscle extrinsèque du larynx provoque un mouvement CAUDAL du larynx ?",a:"Le <strong>muscle cérato-hyoïdien</strong> (ceratohyal – cartilage thyroïde) et le <strong>muscle sternothyroïdien</strong> (sternum – appareil hyoïdien). Ce mouvement caudal se produit en FIN de déglutition pour le retour à la position de repos.",type:"QR"},
+  {id:162,ch:'ch3',q:"Qu'est-ce que la bronche trachéale accessoire et chez quelles espèces la trouve-t-on ?",a:"Bronche issue DIRECTEMENT de la trachée (et non de la bronche principale droite) pour alimenter le lobe crânial droit. Présente chez les <strong>ruminants (bovins, ovins) et les porcs</strong>.",type:"QR"},
+  {id:163,ch:'ch2',q:"Quel est le rôle de la membrane thyro-hyoïdienne ?",a:"Elle <strong>stabilise l'os hyoïde et le cartilage thyroïde</strong> (entre le thyrohyoïde et le cartilage thyroïde). Elle fait partie des articulations thyro-hyoïdiennes.",type:"QR"},
+  {id:164,ch:'ch3',q:"Chez quelle espèce le diaphragme a-t-il un centre tendineux moins bien subdivisé en faisceaux distincts ?",a:"Chez le <strong>chien</strong>, le centre tendineux est moins bien divisé en faisceaux distincts par rapport aux autres espèces.",type:"QR"},
+  {id:165,ch:'ch3',q:"Expliquer la bronchodilatation induite par le système sympathique.",a:"Les fibres sympathiques (issues de la moelle thoracique) libèrent de la noradrénaline → activation des récepteurs β₂-adrénergiques des muscles bronchiques lisses → <strong>relaxation musculaire → bronchodilatation</strong> → diminution de la résistance → augmentation des échanges gazeux.",type:"QR"},
+  {id:166,ch:'ch2',q:"Quel est le pétiole de l'épiglotte ?",a:"Le <strong>pétiole</strong> est la partie ventrale et étroite (en forme de tige/pédoncule) du cartilage épiglottique, par laquelle il s'attache au cartilage thyroïde via le ligament thyro-épiglottique.",type:"QR"},
+  {id:167,ch:'ch3',q:"IDENTIFICATION : Quelle est la zone entre la plèvre pariétale costale et la plèvre médiastinale, près du bord antérieur du poumon ?",a:"Le <strong>récessus costo-médiastinal</strong>. Il est beaucoup moins accessible que le récessus costo-diaphragmatique et surtout visible chez l'homme.",type:"QR"},
+  {id:168,ch:'ch3',q:"Quels sont les 3 types d'épanchements pleuraux pouvant s'accumuler dans les récessus pleuraux ?",a:"<strong>Liquide séreux</strong> (transsudat/exsudat inflammatoire), <strong>sang</strong> (hémothorax), <strong>pus</strong> (pyothorax/pleurésie purulente).",type:"QR"},
+  {id:169,ch:'ch2',q:"VRAI ou FAUX : L'incisure thyroïdienne est présente chez toutes les espèces.",a:"<strong>FAUX.</strong> Chez le porc, il n'y a <strong>pas de corne rostrale</strong>. La forme du cartilage thyroïde varie. Chez le cheval, l'incisure thyroïdienne est fermée par le ligament crico-thyroïdien.",type:"VF"},
+  {id:170,ch:'ch1',q:"Dans quelle partie du pharynx le bol alimentaire est-il guidé vers l'œsophage ?",a:"Dans le <strong>laryngopharynx</strong> (hypopharynx). Cette région est située derrière le larynx et dirige le bol alimentaire vers l'œsophage.",type:"QR"},
+  {id:171,ch:'ch3',q:"Qu'est-ce que la lobation 'très marquée' des ruminants implique pour la résistance aux infections ?",a:"Le quadrillage conjonctif abondant délimitant nettement les lobules <strong>limite la propagation des infections</strong> entre les lobes. En revanche, chaque lobe peut être plus facilement atteint de façon localisée.",type:"QR"},
+  {id:172,ch:'ch2',q:"Quel cartilage laryngé forme la 'pomme d'Adam' chez l'homme ?",a:"Le <strong>cartilage thyroïde</strong>. Sa proéminence laryngée est visible à la surface du cou chez l'homme (surtout les hommes).",type:"QR"},
+  {id:173,ch:'ch3',q:"MÉCANISME : Comment la pression négative de la cavité pleurale maintient-elle les poumons en expansion ?",a:"La pression intrapleurale est <strong>inférieure à la pression atmosphérique</strong> (pression négative) → crée une force de traction sur les poumons → les poumons sont maintenus en contact avec la paroi thoracique et suivent passivement ses mouvements lors de la respiration.",type:"QR"},
+  {id:174,ch:'ch2',q:"Quel muscle du larynx est impliqué dans la production de sons AIGUS ?",a:"Le <strong>muscle crico-thyroïdien</strong> : en tendant les plis vocaux, il augmente leur fréquence de vibration → sons plus aigus.",type:"QR"},
+  {id:175,ch:'ch3',q:"CHIFFRE : Quel est le diamètre approximatif des bronchioles terminales ?",a:"<strong>≈ 0,5 mm</strong> de diamètre.",type:"QR"},
+  {id:176,ch:'ch1',q:"Quelle est la différence entre le cornet dorsal et le cornet ventral du point de vue fonctionnel ?",a:"<strong>Cornet dorsal</strong> : lame osseuse enroulée simple, moins vascularisé. <strong>Cornet ventral</strong> : plus large, structure plus complexe, TRÈS vascularisé → rôle clé dans le réchauffement et l'humidification de l'air.",type:"QR"},
+  {id:177,ch:'ch3',q:"Qu'est-ce que le fascia endothoracique et quel est son rôle ?",a:"Tissu conjonctif fixant la <strong>plèvre pariétale à la paroi thoracique</strong>. C'est via ce fascia que la plèvre pariétale est solidement attachée aux structures thoraciques.",type:"QR"},
+  {id:178,ch:'ch2',q:"Décrire la composition histologique de la muqueuse cutanée vs la muqueuse respiratoire dans la cavité laryngée.",a:"<strong>Muqueuse cutanée</strong> (vestibule/aditus) : épithélium pavimenteux stratifié squameux. <strong>Muqueuse respiratoire</strong> (cavité infraglottique) : épithélium pseudostratifié cilié avec cellules caliciformes → transition vers la trachée.",type:"QR"},
+  {id:179,ch:'ch3',q:"ESPÈCES : Quel animal domestique possède les poumons les plus volumineux, adaptés à l'effort sportif ?",a:"Le <strong>cheval</strong>. Ses poumons sont très volumineux et lisses (lobation absente en surface), adaptés à la course (grand champ pulmonaire, 7ème → 17ème côte).",type:"QR"},
+  {id:180,ch:'ch2',q:"SYNTHÈSE : Résumer en 3 points ce qui se passe au niveau du larynx pendant la déglutition.",a:"<strong>1.</strong> Déplacement dorso-rostral du larynx (thyro-hyoïdiens + hyo-épiglottiques) + bascule de l'épiglotte en position occlusive. <strong>2.</strong> Fermeture active de la glotte (crico-aryténoïdiens latéraux + thyro-aryténoïdiens + aryténoïdiens transverses). <strong>3.</strong> Retour en position de repos (cérato-hyoïdiens + sternothyroïdiens).",type:"QR"},
+];
+
+// ===== QUIZ QUESTIONS =====
+const QUIZ_QUESTIONS = [
+  {ch:'ch2', q:"Quel est le seul cartilage PAIR du larynx ?", choices:["Cartilage thyroïde","Cartilage cricoïde","Cartilages aryténoïdes","Cartilage épiglottique"], correct:2, exp:"Les cartilages aryténoïdes sont les SEULS cartilages pairs du larynx. Tous les autres sont impairs et symétriques."},
+  {ch:'ch2', q:"Quel type de cartilage compose le cartilage épiglottique ?", choices:["Cartilage hyalin","Cartilage fibreux","Cartilage élastique","Cartilage mixte"], correct:2, exp:"Le cartilage épiglottique est en cartilage élastique, ce qui lui permet de se plier et reprendre sa forme initiale lors de la déglutition."},
+  {ch:'ch2', q:"Quel est le seul muscle intrinsèque du larynx innervé par le nerf laryngé CRÂNIAL (et non récurrent) ?", choices:["Crico-aryténoïdien dorsal","Thyro-aryténoïdien","Crico-thyroïdien","Aryténoïdien transverse"], correct:2, exp:"Le muscle crico-thyroïdien est le seul muscle intrinsèque innervé par le nerf laryngé crânial. Tous les autres sont innervés par le nerf laryngé récurrent (caudal)."},
+  {ch:'ch2', q:"Quel est le principal abducteur des plis vocaux (dilatateur de la glotte) ?", choices:["Crico-thyroïdien","Crico-aryténoïdien dorsal","Thyro-aryténoïdien","Aryténoïdien transverse"], correct:1, exp:"Le muscle crico-aryténoïdien dorsal est le principal abducteur (dilatateur) de la glotte. Sa paralysie provoque le cornage laryngé chez le cheval."},
+  {ch:'ch2', q:"Pourquoi l'hémiplegia laryngée gauche est-elle plus fréquente chez le cheval ?", choices:["Le muscle gauche est plus faible","Le nerf récurrent gauche est plus long (passe autour de l'aorte)","Le cartilage aryténoïde gauche est plus fragile","La trachée est asymétrique"], correct:1, exp:"Le nerf laryngé récurrent gauche est plus long et sinueux car il passe autour de l'aorte (le droit passe autour de l'artère costocervicale), le rendant plus exposé aux lésions mécaniques (dégénérescence wallérienne)."},
+  {ch:'ch2', q:"Lors de la fermeture de la glotte pendant la déglutition, quel muscle est INACTIF ?", choices:["Crico-aryténoïdien latéral","Thyro-aryténoïdien","Crico-aryténoïdien dorsal","Aryténoïdien transverse"], correct:2, exp:"Les muscles crico-aryténoïdiens dorsaux (seuls abducteurs des plis vocaux) sont inactifs pendant la déglutition. Ils ouvrent la glotte, ce qui serait contraire à la protection des voies respiratoires."},
+  {ch:'ch3', q:"Quel est le nombre approximatif d'anneaux trachéaux chez le cheval ?", choices:["≈ 35 anneaux","≈ 42 anneaux","≈ 52 anneaux","≈ 75 anneaux"], correct:2, exp:"Le cheval possède ≈ 52 anneaux trachéaux (+ des plaques cartilagineuses supplémentaires). La trachée mesure ≈ 75 cm de longueur."},
+  {ch:'ch3', q:"Quelle espèce ne possède qu'UN SEUL lobe pulmonaire gauche ?", choices:["Lagomorphes (lapins)","Rongeurs (rats, souris)","Porc","Cheval"], correct:1, exp:"Les rongeurs (rats, souris) ne possèdent qu'un seul lobe gauche (pas de subdivision). Leur poumon droit comporte 4 lobes. Les poumons sont fortement asymétriques."},
+  {ch:'ch3', q:"Qu'est-ce que la carène (carina) trachéale ?", choices:["Un muscle trachéal dorsal","La bifurcation terminale de la trachée","Le premier anneau trachéal","Un repli muqueux trachéal"], correct:1, exp:"La carène est la bifurcation terminale de la trachée, se divisant en deux bronches principales. Elle se trouve juste au-dessus du tronc pulmonaire."},
+  {ch:'ch3', q:"Quel récessus pleural est le plus important cliniquement pour les ponctions ?", choices:["Récessus costo-médiastinal","Coupole pleurale","Récessus costo-diaphragmatique","Récessus médiastinal"], correct:2, exp:"Le récessus costo-diaphragmatique est le plus important cliniquement car c'est la zone la plus déclive où les liquides pathologiques s'accumulent, permettant des ponctions pleurales sécurisées."},
+  {ch:'ch3', q:"Chez quelle espèce la bronche trachéale accessoire (pour le lobe crânial droit) est-elle présente ?", choices:["Cheval et chien","Cheval et chat","Ruminants et porc","Carnivores et lagomorphes"], correct:2, exp:"La bronche trachéale accessoire naît directement de la trachée pour alimenter le lobe crânial droit chez les ruminants et les porcs."},
+  {ch:'ch2', q:"Chez quelles espèces le cartilage interaryténoïdien (sésamoïde) est-il présent ?", choices:["Cheval et bovin","Chien et porc","Carnivores et lagomorphes","Chat et lapin"], correct:1, exp:"Le cartilage interaryténoïdien est présent uniquement chez le chien et le porc, situé entre les deux cartilages aryténoïdes au niveau de la commissure dorsale."},
+  {ch:'ch3', q:"Qu'est-ce que l'hématose ?", choices:["Le transport de l'air dans les bronches","Le processus d'échanges gazeux dans les poumons","La filtration de l'air par les cornets","La vascularisation nourricière des poumons"], correct:1, exp:"L'hématose est le processus d'échanges gazeux (O₂/CO₂) qui se produit entre l'air alvéolaire et le sang dans les poumons."},
+  {ch:'ch1', q:"Quelle est la particularité du diverticule nasal du cheval ?", choices:["C'est un sinus paranasal","C'est une poche cutanée aveugle latérale à la narine","C'est une extension de la muqueuse olfactive","C'est un prolongement des trompes d'Eustache"], correct:1, exp:"Le diverticule nasal du cheval est une poche cutanée aveugle latérale à la narine réelle (fausse narine). À ne pas confondre avec la véritable narine lors de l'examen clinique."},
+  {ch:'ch3', q:"Le poumon d'un fœtus qui n'a jamais respiré : quelle couleur et densité ?", choices:["Rose, densité < 1","Gris, densité ≈ 0,5","Rouge vif/foncé, densité > 1","Blanc, densité < 0,5"], correct:2, exp:"Un poumon fœtal non ventilé est de couleur rouge vif/foncé (pas d'air pour diluer le sang) et sa densité est > 1 (coule dans l'eau). C'est un critère de nécropsie."},
+  {ch:'ch2', q:"Quelle articulation du larynx permet de modifier la TENSION des cordes vocales ?", choices:["Articulation crico-aryténoïdienne","Articulation thyro-épiglottique","Articulation crico-thyroïdienne","Articulation thyro-hyoïdienne"], correct:2, exp:"L'articulation crico-thyroïdienne permet la bascule du thyroïde sur le cricoïde, ce qui modifie l'espacement entre le processus vocal et le thyroïde, changeant la tension des plis vocaux."},
+  {ch:'ch3', q:"Quel type de pression règne dans la cavité pleurale ?", choices:["Supérieure à la pression atmosphérique","Égale à la pression atmosphérique","Inférieure à la pression atmosphérique","Variable selon le cycle respiratoire uniquement"], correct:2, exp:"La cavité pleurale contient un mince film de liquide et une pression inférieure à la pression atmosphérique (pression négative), ce qui maintient les poumons en expansion."},
+  {ch:'ch3', q:"Quel muscle est le principal muscle inspiratoire ?", choices:["Muscles intercostaux","Diaphragme","Muscles scalènes","Muscles sternothyroïdiens"], correct:1, exp:"Le diaphragme est le principal muscle inspiratoire. Sa contraction l'aplatit vers le bas, augmentant le volume thoracique et créant une pression négative qui fait entrer l'air."},
+  {ch:'ch3', q:"Le système parasympathique (nerf vague) a quel effet sur les bronches ?", choices:["Bronchodilatation","Bronchoconstriction","Aucun effet","Vasodilatation bronchique"], correct:1, exp:"Le nerf vague (système parasympathique, 'digestion et repos') provoque une bronchoconstriction, augmentant la résistance au passage de l'air et diminuant les échanges gazeux."},
+  {ch:'ch1', q:"Quel est l'organe de phonation des oiseaux, différent du larynx des mammifères ?", choices:["Le pharynx","Le syrinx","Les cornets nasaux","L'épiglotte modifiée"], correct:1, exp:"Les oiseaux possèdent un syrinx, une modification de la trachée à la jonction trachéo-bronchique. Son mécanisme de phonation est très différent de celui du larynx des mammifères."},
+  {ch:'ch3', q:"Chez quelles espèces les lobules pulmonaires forment-ils un quadrillage visible à l'œil nu ?", choices:["Cheval et chien","Carnivores et lagomorphes","Ruminants et porcs","Rongeurs et lagomorphes"], correct:2, exp:"Chez les ruminants et les porcs, les lobules pulmonaires sont très bien délimités par le tissu conjonctif abondant, formant un quadrillage visible à l'œil nu. Cela limite la propagation des infections."},
+  {ch:'ch3', q:"À quel niveau le cartilage disparaît-il des voies aériennes ?", choices:["Dans les bronches segmentaires","Dans les bronchioles terminales","Dans les bronchioles respiratoires","Dans les conduits alvéolaires"], correct:1, exp:"Le cartilage disparaît progressivement dans les bronches (plaques discontinues) pour être totalement absent dans les bronchioles (terminales et respiratoires)."},
+  {ch:'ch2', q:"Quelle est la position anatomique du larynx chez les carnivores par rapport aux ruminants ?", choices:["Plus caudal et profond","Plus crânial et superficiel","À la même position","Plus dorsal uniquement"], correct:1, exp:"Chez les carnivores (et le porc), le larynx est plus crânial et superficiel, situé sous le cou. Chez les ruminants, chevaux, rongeurs et lagomorphes, il est plus profond, parfois protégé par la mandibule."},
+  {ch:'ch1', q:"Quelle region du pharynx est uniquement respiratoire ?", choices:["Oropharynx","Laryngopharynx","Nasopharynx","Mésopharynx"], correct:2, exp:"Le nasopharynx est situé en arrière des cavités nasales et fait UNIQUEMENT partie des voies respiratoires. Il communique avec les trompes auditives."},
+  {ch:'ch3', q:"Qu'est-ce que la docimasie pulmonaire ?", choices:["Test de pression bronchique","Test de flottaison des poumons dans l'eau","Test d'oxygénation sanguine","Test de résistance du parenchyme pulmonaire"], correct:1, exp:"La docimasie pulmonaire est un test de flottaison : les poumons normaux (densité ≈ 0,5) flottent ; les poumons de noyés (densité > 1) coulent. Utilisée notamment pour vérifier si un cétacé s'est noyé."},
+  {ch:'ch2', q:"Quels muscles extrinsèques tirent le larynx en position dorso-rostrale pendant la déglutition ?", choices:["Céraco-hyoïdiens et sternothyroïdiens","Thyro-hyoïdiens et hyo-épiglottiques","Crico-thyroïdiens et thyro-aryténoïdiens","Stylohyoïdiens et digastriques"], correct:1, exp:"Les muscles thyro-hyoïdiens (cartilage thyroïde - os hyoïde) et hyo-épiglottiques (os hyoïde - épiglotte) tirent le larynx en position dorso-rostrale, contribuant à la fermeture de l'épiglotte."},
+  {ch:'ch3', q:"Le poumon droit du cheval possède combien de lobes ?", choices:["2 lobes","3 lobes","4 lobes","5 lobes"], correct:1, exp:"Le poumon droit du cheval possède 3 lobes : crânial, accessoire et caudal. Le poumon gauche n'en a que 2 (crânial et caudal). Il n'y a pas de lobe moyen chez le cheval."},
+  {ch:'ch3', q:"L'anthracose pulmonaire est causée par des dépôts de :", choices:["Graisse","Calcaire","Carbone","Fer"], correct:2, exp:"L'anthracose est causée par des dépôts de CARBONE dans les poumons, donnant des taches noires. Elle s'observe chez des animaux exposés à la fumée ou aux particules carbonées."},
+  {ch:'ch2', q:"Quel muscle du larynx est divisé en muscle ventriculaire et muscle vocal chez le cheval et le chien ?", choices:["Crico-thyroïdien","Crico-aryténoïdien dorsal","Aryténoïdien transverse","Thyro-aryténoïdien"], correct:3, exp:"Le muscle thyro-aryténoïdien est divisé en muscle ventriculaire et muscle vocal chez le cheval et le chien, séparés par le ventricule laryngé."},
+  {ch:'ch3', q:"Qu'est-ce que l'arc lombo-costal du diaphragme ?", choices:["La partie ventrale du diaphragme","Zone de transition où plèvre et péritoine se superposent","Le tendon central du diaphragme","Un muscle intercostal auxiliaire"], correct:1, exp:"L'arc lombo-costal est une zone de transition moins dense du diaphragme où plèvre et péritoine se superposent, pouvant permettre la propagation d'infections entre le thorax et l'abdomen."},
+  {ch:'ch2', q:"Quelle articulation du larynx est décrite comme une 'structure fibreuse élastique' plutôt qu'un vrai ligament ?", choices:["Articulation crico-aryténoïdienne","Articulation thyro-épiglottique","Articulation crico-thyroïdienne","Ligament crico-trachéal"], correct:1, exp:"L'articulation thyro-épiglottique est une structure fibreuse élastique (pas un vrai ligament), permettant à l'épiglotte de revenir à sa position initiale après s'être abaissée lors de la déglutition."},
+  {ch:'ch1', q:"Comment s'appelle le comportement du cheval qui relève la lèvre supérieure pour détecter les phéromones ?", choices:["Bâillement","Flehmen","Reniflement","Réflexe de Cushing"], correct:1, exp:"Le Flehmen est un comportement observé notamment chez le cheval (et d'autres mammifères) : l'animal relève la lèvre supérieure pour diriger les odeurs vers l'organe voméronasal de Jacobson."},
+  {ch:'ch3', q:"Le hoquet est causé par l'irritation de quel nerf ?", choices:["Nerf vague","Nerf laryngé récurrent","Nerf phrénique","Nerf sympathique thoracique"], correct:2, exp:"Le hoquet est causé par l'irritation du nerf phrénique → contractions involontaires du diaphragme → fermeture réflexe de la glotte via les nerfs laryngés récurrents → bruit caractéristique."},
+  {ch:'ch3', q:"Chez le chien, pourquoi le collapsus trachéal est-il possible lors de la déglutition ?", choices:["Les anneaux sont trop souples","Le muscle trachéal est situé à l'EXTÉRIEUR des anneaux","L'œsophage est trop rigide","La trachée est trop longue"], correct:1, exp:"Chez le chien, le muscle trachéal est situé à l'extérieur des anneaux cartilagineux (contrairement aux autres espèces), rendant la paroi dorsale plus vulnérable à la compression par l'œsophage."},
+  {ch:'ch3', q:"Quelle est la double circulation pulmonaire ?", choices:["Circulation artérielle et veineuse","Circulation fonctionnelle (pulmonaire) et nourricière (bronchique)","Circulation systémique et pulmonaire","Circulation lymphatique et sanguine"], correct:1, exp:"Le poumon possède une circulation fonctionnelle (artères/veines pulmonaires) pour l'hématose, ET une circulation nourricière (artères/veines bronchiques) pour son propre métabolisme."},
+  {ch:'ch3', q:"Quel est le diamètre approximatif des alvéoles pulmonaires ?", choices:["2-3 mm","0,5 mm","0,2-0,3 mm","0,05 mm"], correct:2, exp:"Les alvéoles mesurent environ 0,2 à 0,3 mm de diamètre. Ce sont les plus petites unités fonctionnelles du poumon, sièges de l'hématose."},
+  {ch:'ch2', q:"Quel est l'effet du muscle thyro-aryténoïdien sur les plis vocaux ?", choices:["Abduction des plis vocaux","Augmente la tension + rétrécit la fente glottique","Tend les plis vocaux uniquement","Relaxe les plis vocaux"], correct:1, exp:"Le muscle thyro-aryténoïdien augmente la tension des plis vocaux ET rétrécit la fente glottique. Chez le cheval et le chien, il est divisé en muscle ventriculaire et muscle vocal."},
+  {ch:'ch1', q:"Dans quel méat nasal passe principalement le flux d'air lors de la respiration ?", choices:["Méat dorsal","Méat moyen","Méat ventral","Méat commun"], correct:2, exp:"Le méat ventral est le conduit commun de respiration, situé entre le cornet ventral et le plancher de la cavité nasale. C'est la voie principale du flux d'air."},
+  {ch:'ch3', q:"Combien de lobes possède le poumon droit des carnivores (chien, chat) ?", choices:["2 lobes","3 lobes","4 lobes","5 lobes"], correct:2, exp:"Le poumon droit des carnivores possède 4 lobes : crânial, moyen, caudal et accessoire. Les scissures sont très profondes et les lobes très mobiles."},
+  {ch:'ch3', q:"Quel est le terme pour le premier anneau complet reliant la trachée au larynx ?", choices:["Ligament thyro-cricoïdien","Ligament crico-trachéal","Membrane fibro-élastique","Ligament annulaire"], correct:1, exp:"Le ligament crico-trachéal relie le cartilage cricoïde au premier anneau trachéal. C'est une connexion fibro-élastique (pas une vraie articulation), souple ventralement, permettant des ajustements lors des mouvements de la tête."},
+];
+
+// ===== STATE =====
+let allCards = [...FLASHCARDS];
+let filteredCards = [...FLASHCARDS];
+let currentIdx = 0;
+let isFlipped = false;
+let starred = new Set();
+let hard = new Set();
+let known = new Set();
+let currentChapterFilter = 'all';
+let currentView = 'study';
+
+// Quiz state
+let quizQuestions = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+// ===== LOAD FROM LOCALSTORAGE =====
+function loadState() {
+  try {
+    const s = localStorage.getItem('fc_state');
+    if (s) {
+      const d = JSON.parse(s);
+      starred = new Set(d.starred || []);
+      hard = new Set(d.hard || []);
+      known = new Set(d.known || []);
+    }
+  } catch(e) {}
+  updateProgressBadge();
+  updateFcStats();
+}
+function saveState() {
+  try {
+    localStorage.setItem('fc_state', JSON.stringify({
+      starred: [...starred], hard: [...hard], known: [...known]
+    }));
+  } catch(e) {}
+}
+
+// ===== NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n => { if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active'); });
+  closeSidebar();
+  if (id === 'flashcards') { renderCard(); renderGrid(); }
+  if (id === 'quiz') { resetQuiz(); }
+}
+function openSidebar() { document.getElementById('sidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+// ===== SEARCH =====
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (!q) { filteredCards = [...allCards]; }
+  else { filteredCards = allCards.filter(c => c.q.toLowerCase().includes(q) || c.a.toLowerCase().includes(q)); }
+  applyChapterFilter(currentChapterFilter);
+  currentIdx = 0;
+  renderCard();
+  renderGrid();
+}
+
+// ===== FLASHCARD FUNCTIONS =====
+function applyChapterFilter(ch) {
+  currentChapterFilter = ch;
+  if (ch === 'all') { filteredCards = [...allCards]; }
+  else { filteredCards = allCards.filter(c => c.ch === ch); }
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (q) filteredCards = filteredCards.filter(c => c.q.toLowerCase().includes(q) || c.a.toLowerCase().includes(q));
+}
+function filterChapter(ch, el) {
+  document.querySelectorAll('.filter-chip').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  applyChapterFilter(ch);
+  currentIdx = 0;
+  isFlipped = false;
+  renderCard();
+  renderGrid();
+  updateFcStats();
+}
+function filterStarred() {
+  filteredCards = allCards.filter(c => starred.has(c.id));
+  currentIdx = 0; isFlipped = false;
+  renderCard(); renderGrid(); updateFcStats();
+}
+function filterHard() {
+  filteredCards = allCards.filter(c => hard.has(c.id));
+  currentIdx = 0; isFlipped = false;
+  renderCard(); renderGrid(); updateFcStats();
+}
+function resetFilters() {
+  filteredCards = [...allCards];
+  currentIdx = 0; isFlipped = false;
+  document.querySelectorAll('.filter-chip').forEach(e => e.classList.remove('active'));
+  document.querySelector('.filter-chip').classList.add('active');
+  renderCard(); renderGrid(); updateFcStats();
+}
+function shuffleCards() {
+  filteredCards = [...filteredCards].sort(() => Math.random() - 0.5);
+  currentIdx = 0; isFlipped = false;
+  renderCard(); updateFcStats();
+}
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('fcCardWrap').classList.toggle('flipped', isFlipped);
+}
+function nextCard() {
+  if (filteredCards.length === 0) return;
+  currentIdx = (currentIdx + 1) % filteredCards.length;
+  isFlipped = false;
+  document.getElementById('fcCardWrap').classList.remove('flipped');
+  renderCard();
+}
+function prevCard() {
+  if (filteredCards.length === 0) return;
+  currentIdx = (currentIdx - 1 + filteredCards.length) % filteredCards.length;
+  isFlipped = false;
+  document.getElementById('fcCardWrap').classList.remove('flipped');
+  renderCard();
+}
+function renderCard() {
+  if (filteredCards.length === 0) {
+    document.getElementById('fcQuestion').textContent = 'Aucune carte dans cette sélection.';
+    document.getElementById('fcAnswer').textContent = '';
+    document.getElementById('fcCounter').textContent = '0 / 0';
+    document.getElementById('fcProgressBar').style.width = '0%';
+    return;
+  }
+  const c = filteredCards[currentIdx];
+  const catMap = {ch1:'Chap. I – Voies nasales',ch2:'Chap. II – Larynx',ch3:'Chap. III – Trachée & Poumons'};
+  const catClass = c.ch;
+  document.getElementById('fcCat').textContent = catMap[c.ch];
+  document.getElementById('fcCat').className = `fc-cat cat-${catClass}`;
+  document.getElementById('fcCatBack').textContent = catMap[c.ch];
+  document.getElementById('fcCatBack').className = `fc-cat cat-${catClass}`;
+  document.getElementById('fcQuestion').textContent = c.q;
+  document.getElementById('fcAnswer').innerHTML = c.a;
+  document.getElementById('fcCounter').textContent = (currentIdx+1) + ' / ' + filteredCards.length;
+  document.getElementById('fcIndex').textContent = (currentIdx+1);
+  document.getElementById('fcTotal').textContent = filteredCards.length;
+  const pct = filteredCards.length ? Math.round((currentIdx+1)/filteredCards.length*100) : 0;
+  document.getElementById('fcProgressBar').style.width = pct+'%';
+}
+function renderGrid() {
+  const grid = document.getElementById('fcGrid');
+  grid.innerHTML = '';
+  filteredCards.forEach((c,i) => {
+    const div = document.createElement('div');
+    div.className = 'fc-mini' + (starred.has(c.id) ? ' starred' : '') + (hard.has(c.id) ? ' hard' : '');
+    const catMap = {ch1:'Ch.I',ch2:'Ch.II',ch3:'Ch.III'};
+    div.innerHTML = `<div class="fc-mini-cat">${catMap[c.ch]} · #${c.id}</div><div class="fc-mini-q">${c.q}</div><div class="fc-mini-type">${c.type}</div>`;
+    div.onclick = () => { currentIdx = i; isFlipped = false; document.getElementById('fcCardWrap').classList.remove('flipped'); switchFcView('study'); renderCard(); };
+    grid.appendChild(div);
+  });
+}
+function switchFcView(v) {
+  currentView = v;
+  document.getElementById('studyView').style.display = v === 'study' ? 'block' : 'none';
+  document.getElementById('gridView').style.display = v === 'grid' ? 'block' : 'none';
+  document.getElementById('viewStudy').classList.toggle('active', v === 'study');
+  document.getElementById('viewGrid').classList.toggle('active', v === 'grid');
+}
+function markHard() {
+  if (filteredCards.length === 0) return;
+  const id = filteredCards[currentIdx].id;
+  if (hard.has(id)) hard.delete(id); else hard.add(id);
+  saveState(); updateFcStats(); renderGrid();
+}
+function toggleStar() {
+  if (filteredCards.length === 0) return;
+  const id = filteredCards[currentIdx].id;
+  if (starred.has(id)) starred.delete(id); else starred.add(id);
+  saveState(); updateFcStats(); renderGrid();
+}
+function markKnown() {
+  if (filteredCards.length === 0) return;
+  const id = filteredCards[currentIdx].id;
+  known.add(id);
+  hard.delete(id);
+  saveState(); updateFcStats(); updateProgressBadge(); renderGrid();
+  nextCard();
+}
+function updateFcStats() {
+  document.getElementById('fcTotal').textContent = filteredCards.length;
+  document.getElementById('fcKnown').textContent = [...known].filter(id => filteredCards.some(c => c.id === id)).length;
+  document.getElementById('fcHardCount').textContent = [...hard].filter(id => filteredCards.some(c => c.id === id)).length;
+  document.getElementById('fcStarCount').textContent = [...starred].filter(id => filteredCards.some(c => c.id === id)).length;
+  document.getElementById('statMastered').textContent = known.size;
+}
+function updateProgressBadge() {
+  const pct = Math.round(known.size / FLASHCARDS.length * 100);
+  document.getElementById('progressBadge').textContent = pct + '% maîtrisé';
+}
+
+// ===== QUIZ =====
+function startQuiz() {
+  const chFilter = document.getElementById('quizChapterSelect').value;
+  const count = document.getElementById('quizCountSelect').value;
+  let pool = QUIZ_QUESTIONS.filter(q => chFilter === 'all' || q.ch === chFilter);
+  pool = [...pool].sort(() => Math.random() - 0.5);
+  if (count !== 'all') pool = pool.slice(0, parseInt(count));
+  quizQuestions = pool;
+  quizIdx = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  document.getElementById('quizStart').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizArena').style.display = 'block';
+  renderQuestion();
+}
+function renderQuestion() {
+  if (quizIdx >= quizQuestions.length) { showResult(); return; }
+  quizAnswered = false;
+  const q = quizQuestions[quizIdx];
+  document.getElementById('quizQNum').textContent = `Question ${quizIdx+1} / ${quizQuestions.length}`;
+  document.getElementById('quizQText').textContent = q.q;
+  document.getElementById('quizExplanation').textContent = '';
+  document.getElementById('quizExplanation').classList.remove('show');
+  document.getElementById('quizNextBtn').classList.remove('show');
+  document.getElementById('quizProgressBar').style.width = (quizIdx/quizQuestions.length*100)+'%';
+  const container = document.getElementById('quizChoices');
+  container.innerHTML = '';
+  q.choices.forEach((c,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-choice';
+    btn.textContent = c;
+    btn.onclick = () => { if (!quizAnswered) answerQuiz(i, btn); };
+    container.appendChild(btn);
+  });
+}
+function answerQuiz(idx, btn) {
+  quizAnswered = true;
+  const q = quizQuestions[quizIdx];
+  const choices = document.querySelectorAll('.quiz-choice');
+  choices.forEach(c => c.classList.add('answered'));
+  choices[q.correct].classList.add('show-correct');
+  if (idx === q.correct) { btn.classList.add('correct'); quizScore++; }
+  else { btn.classList.add('wrong'); choices[q.correct].classList.add('correct'); }
+  const exp = document.getElementById('quizExplanation');
+  exp.textContent = q.exp;
+  exp.classList.add('show');
+  document.getElementById('quizNextBtn').classList.add('show');
+}
+function nextQuestion() {
+  quizIdx++;
+  renderQuestion();
+}
+function showResult() {
+  document.getElementById('quizArena').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const pct = Math.round(quizScore/quizQuestions.length*100);
+  document.getElementById('resultScore').textContent = quizScore + '/' + quizQuestions.length;
+  document.getElementById('resultPct').textContent = pct + '%';
+  let msg = pct >= 80 ? '🏆 Excellent !' : pct >= 60 ? '👍 Bien joué !' : '📚 À retravailler';
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('resultDetail').textContent = `Vous avez répondu correctement à ${quizScore} question${quizScore>1?'s':''} sur ${quizQuestions.length}.`;
+}
+function resetQuiz() {
+  document.getElementById('quizStart').style.display = 'block';
+  document.getElementById('quizArena').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+}
+
+// ===== MODAL =====
+function showModal(t, b) { document.getElementById('modalTitle').textContent = t; document.getElementById('modalBody').textContent = b; document.getElementById('modalBackdrop').classList.add('show'); }
+function closeModal() { document.getElementById('modalBackdrop').classList.remove('show'); }
+
+// ===== KEYBOARD NAV =====
+document.addEventListener('keydown', e => {
+  const page = document.getElementById('page-flashcards');
+  if (!page.classList.contains('active') || currentView !== 'study') return;
+  if (e.key === 'ArrowRight') nextCard();
+  else if (e.key === 'ArrowLeft') prevCard();
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  else if (e.key === 's' || e.key === 'S') toggleStar();
+  else if (e.key === 'Enter') markKnown();
+});
+
+// ===== INIT =====
+loadState();
+updateFcStats();
+document.getElementById('statCards').textContent = FLASHCARDS.length;
+document.getElementById('statQuiz').textContent = QUIZ_QUESTIONS.length;
+</script>
+</body>
+</html>
